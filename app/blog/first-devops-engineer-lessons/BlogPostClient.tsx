@@ -17,127 +17,92 @@ const sections = [
 ];
 
 const post = {
-  title: 'Lessons Learned as the First DevOps Engineer in My Company',
-  date: '2023-12-20', // Kept in object but not rendered
-  readTime: '~10–12 min', // Kept in object but not rendered
-  tags: ['DevOps', 'AWS', 'CI/CD', 'Cloud Architecture'],
-  category: 'DevOps',
+  title: 'From Third-Party Azure Hosting to Company-Managed AWS',
+  tags: ['AWS Migration', 'Cloud Operations', 'Git', 'Modernization'],
+  category: 'Cloud Migration',
   content: `
-# Lessons Learned as the First DevOps Engineer in My Company
+# From Third-Party Azure Hosting to Company-Managed AWS
 
 ## Introduction
 
-When I started as a fresher Cloud & DevOps Engineer, I had no senior DevOps colleagues to guide me. I was the first and only DevOps resource in the company, tasked with managing AWS infrastructure, improving deployments, and solving critical issues.
+At Tej IT Solutions, client and internal applications were previously hosted and supported by a third-party Azure provider. Bringing those workloads under company-managed AWS meant more than changing the hosting platform: it also required a safer way to manage code, releases, infrastructure, and day-to-day operations.
 
-This meant I had to wear multiple hats—infrastructure architect, security engineer, automation specialist, and at times, a firefighter during production incidents.
-
-Here’s my journey: the challenges I faced, the solutions I implemented, and the lessons I learned while introducing DevOps practices from scratch.
+As the first and sole Cloud & DevOps Engineer, I approached the work as a phased migration followed by application-specific modernization.
 
 ## Challenges Faced
 
-### 1. No Existing Infrastructure Standards
+### External hosting dependency
 
-- There were no defined VPC structures, IAM policies, or backup strategies.
-- Applications were deployed directly on EC2 without clear networking rules.
-- No documentation for infrastructure or processes.
+Infrastructure changes and operational support depended on an external provider. Moving to company-managed AWS gave the team more direct control over environments and releases.
 
-### 2. Security Risks
+### No established source-control workflow
 
-- IAM users had over-permissive access (AdministratorAccess everywhere).
-- No Web Application Firewall (WAF) to protect web apps.
-- Weak network segmentation → all workloads exposed to public internet.
+Code was not consistently managed through a shared Git workflow. That made changes harder to trace, review, reproduce, and roll back.
 
-### 3. Manual Deployments
+### Manual application delivery
 
-- More than 30 PHP applications were deployed manually by developers.
-- Code was uploaded directly to servers using FTP or SCP.
-- No CI/CD pipelines → frequent human errors, downtime during deployments.
+Deployments relied on manual server-side steps. The process needed to become repeatable without disrupting applications that were already in use.
 
-### 4. Cost Issues
+### Different applications had different needs
 
-- Infrastructure was overprovisioned (large EC2 instances running 24/7).
-- No auto-scaling or reserved instances.
-- Monthly AWS bills were unnecessarily high.
+The environment included PHP applications, HRMS and Payroll, Enterprise ERP, Sales Management, and a multi-service pharmaceutical ERP. A single deployment pattern would not have been appropriate for every workload.
 
 ## Solutions Implemented
 
-To tackle these issues, I gradually introduced modern DevOps practices and redesigned the company’s AWS environment.
+### 1. Establish source control first
 
-### 1. Designed Multi-App AWS Architecture
+Introduced Git and GitHub, then established self-hosted GitLab on on-premises infrastructure for centralized repository management. The platform included project and repository administration, GitLab Runners, access controls, permissions, and backups.
 
-Implemented a scalable architecture with:
+### 2. Migrate in phases
 
-- Auto Scaling Group (ASG) for web apps.
-- Application Load Balancer (ALB) with path-based routing.
-- Amazon RDS (MySQL, Multi-AZ) for reliability.
-- Amazon EFS for shared code/configs.
-- Amazon ElastiCache (Redis) for sessions & caching.
+The migration began by understanding each workload and recreating its existing topology on AWS. This lift-and-shift stage reduced the number of simultaneous changes and helped separate migration issues from redesign issues.
 
-**Result** → Achieved 99.9% uptime and improved scalability.
+After workloads were moved, they could be stabilized and improved based on application requirements and operational observations.
 
-### 2. Introduced GitLab CI/CD & Mattermost EE
+### 3. Standardize delivery workflows
 
-- Deployed GitLab CE on AWS EC2 for centralized version control.
-- Configured GitLab Runners for CI/CD pipelines.
-- Integrated Mattermost Enterprise Edition for team collaboration.
+Introduced automated build and deployment workflows using Jenkins, GitLab CI/CD, and GitHub Actions. Docker and Docker Compose were used for applications suited to containerized delivery.
 
-**Result** → Fully automated deployments, improved developer communication.
+### 4. Modernize selectively
 
-### 3. Implemented Monitoring & Automation
+The HRMS and Payroll platform used Docker Compose and Jenkins. The multi-service pharmaceutical ERP architecture used Kubernetes, with RabbitMQ for asynchronous messaging and S3/CDN delivery for frontend assets. A smaller PHP application remained on a straightforward EC2 and LEMP deployment.
 
-- Built SSL certificate expiry monitoring using Lambda + SNS (no expired certs).
-- Set up AWS Backup for RDS, EFS, and EC2 AMIs.
-- Introduced CloudWatch dashboards & alerts for proactive monitoring.
+### 5. Improve operations and cost awareness
 
-### 4. Optimized Costs
-
-- Migrated from GoDaddy DNS → AWS Route 53 (better integration with ACM & ALB).
-- Right-sized EC2 instances and introduced ASG scaling policies.
-- Achieved ~40% cost savings without impacting performance.
+Terraform and Ansible supported repeatable infrastructure and configuration work. Prometheus, Grafana, and CloudWatch supported monitoring. Cost work focused on right-sizing from observed utilization, Reserved Instances for stable workloads, suitable Windows-to-Linux moves, and AWS credit programs.
 
 ## Lessons Learned
 
-Being the first DevOps engineer in a company taught me lessons beyond technology:
+### Separate migration risk from redesign risk
 
-### 1. Ownership Matters
+Moving an application as-is first makes it easier to identify whether a problem came from the migration or from a new architecture.
 
-- With no seniors to escalate issues to, I had to take ownership of everything—from design to incident management.
-- This built confidence and problem-solving skills early in my career.
+### Source control is a foundation, not an optional extra
 
-### 2. Documentation is Key
+Versioned code and configuration make deployments traceable and recovery more practical.
 
-- Writing ADR (Architecture Decision Records) and NFRs (Non-Functional Requirements) made my designs defendable and repeatable.
-- Good documentation helped other teams understand decisions and follow standards.
+### Standardize the workflow, not every architecture
 
-### 3. Automation First Mindset
+Shared practices such as Git, CI/CD, monitoring, and infrastructure automation can support many applications. The runtime architecture should still fit each workload.
 
-- Every manual process eventually became a bottleneck.
-- From deployments to SSL monitoring → I automated everything possible.
-- Automation reduced errors, saved time, and improved consistency.
+### Measure before optimizing
 
-### 4. Security Cannot Be an Afterthought
-
-- Initially, IAM and networking were too open.
-- By enforcing least privilege IAM, SG restrictions, and WAF rules, I built a secure baseline.
-
-### 5. Communication with Developers is Critical
-
-- DevOps is not just tools → it’s about collaboration.
-- Introducing GitLab + Mattermost transformed how developers worked together.
+Resource sizing and cost decisions should be based on utilization and application requirements, not assumptions about what every application needs.
 
 ## Key Outcomes
 
-- ✅ Established company-wide DevOps culture from scratch.
-- ✅ Achieved 99.9% uptime with robust AWS architecture.
-- ✅ Reduced AWS costs by ~40% through right-sizing & auto-scaling.
-- ✅ Eliminated expired SSL certs with serverless monitoring.
-- ✅ Standardized deployments across 30+ apps using GitLab CI/CD.
+- Brought client and internal workloads under company-managed AWS operations.
+- Established GitHub and self-hosted GitLab as shared source-control foundations.
+- Introduced repeatable delivery workflows using Jenkins, GitLab CI/CD, and GitHub Actions.
+- Applied Docker, Docker Compose, and Kubernetes selectively across different application types.
+- Improved infrastructure visibility and introduced more deliberate cost-management practices.
 
 ## Tools & Services Used
 
-- **AWS** → EC2, ASG, ALB, RDS, EFS, ElastiCache, Route 53, Lambda, SNS, CloudWatch, AWS Backup.
-- **DevOps Tools** → GitLab CE, GitLab CI/CD, Mattermost EE, Docker.
-- **Security** → IAM (least privilege), ACM TLS, WAF, SCPs in AWS Organizations.
+- **Cloud:** AWS, EC2, VPC, IAM, S3, RDS, Route 53, CloudWatch.
+- **Source control & CI/CD:** Git, GitHub, self-hosted GitLab, GitLab Runners, Jenkins, GitHub Actions.
+- **Containers & automation:** Docker, Docker Compose, Kubernetes, Terraform, Ansible.
+- **Monitoring:** Prometheus and Grafana.
   `,
 };
 
