@@ -45,10 +45,10 @@ export function HeroSection() {
             Prasad <span className="bg-gradient-to-r from-[#8de5d7] via-[#f4a261] to-[#fff1d8] bg-clip-text text-transparent">Narkhede</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .16 }} className="mt-6 max-w-2xl text-lg leading-8 text-[#d5e1dc] sm:text-xl">
-            I build and operate <span className="font-semibold text-white">AWS infrastructure and DevOps platforms</span> — from cloud migration and CI/CD automation to containerized workloads, Infrastructure as Code, monitoring, and cost optimization.
+            I help teams move from manually managed infrastructure to repeatable cloud operations. My work spans phased Azure-to-AWS migrations, Git-based source control, CI/CD automation, containerized applications, Infrastructure as Code, monitoring, and practical AWS cost optimization.
           </motion.p>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .23 }} className="mt-4 max-w-2xl text-sm leading-7 text-[#b6c7c1] sm:text-base">
-            First and sole Cloud & DevOps Engineer at Tej IT Solutions, establishing the engineering foundation across client and internal applications.
+            At Tej IT Solutions, I am the first and sole Cloud & DevOps Engineer. I introduced source control and deployment workflows, then modernized workloads based on each application's needs — not by forcing every project onto the same architecture.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .3 }} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Button onClick={scrollToProjects} size="lg" className="bg-[#0f766e] px-6 text-white hover:bg-[#15998c]">
@@ -74,13 +74,13 @@ export function HeroSection() {
               <span className="font-mono text-xs text-[#8aa09d]">engineering.profile</span>
             </div>
             <div className="space-y-4 font-mono text-sm">
-              <p className="text-[#8aa09d]">// areas I work across</p>
+              <p className="text-[#8aa09d]">// how I approach delivery</p>
               {[
-                ['cloud', 'AWS infrastructure', 'text-amber-300'],
-                ['delivery', 'CI/CD & automation', 'text-[#8de5d7]'],
-                ['containers', 'Docker & Kubernetes', 'text-sky-300'],
-                ['iac', 'Terraform & Ansible', 'text-violet-300'],
-                ['observability', 'Prometheus & Grafana', 'text-[#8de5d7]'],
+                ['migration', 'Azure → AWS', 'text-amber-300'],
+                ['source', 'GitHub & self-hosted GitLab', 'text-[#8de5d7]'],
+                ['delivery', 'Jenkins · GitLab CI · Actions', 'text-sky-300'],
+                ['platform', 'Docker · Kubernetes', 'text-violet-300'],
+                ['operations', 'Terraform · Ansible · Monitoring', 'text-[#8de5d7]'],
               ].map(([key, value, color]) => (
                 <div key={key} className="flex items-center gap-3 rounded-lg border border-[#355456] bg-[#102426]/70 px-3 py-3">
                   <span className={color}>›</span><span className="text-[#8aa09d]">{key.padEnd(13, ' ')}</span><span className="text-[#f5f2e9]">{value}</span>
