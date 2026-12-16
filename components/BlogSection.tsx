@@ -17,7 +17,7 @@ export function BlogSection() {
       category: 'Cloud Migration'
     },
     {
-      title: 'Building a Self-Hosted GitLab and CI/CD Foundation',
+      title: 'Repeatable CI/CD for PHP Applications with GitLab and AWS',
       excerpt: 'How source control, GitLab Runners, repository permissions, backups, and Jenkins/GitLab/GitHub Actions workflows create a safer path from code changes to production releases.',
       readTime: '10 min read',
       tags: ['GitLab', 'Jenkins', 'CI/CD', 'Git'],
@@ -26,7 +26,7 @@ export function BlogSection() {
       category: 'DevOps Engineering'
     },
     {
-      title: 'Choosing the Right Deployment Pattern for Each Application',
+      title: 'Choosing the Right Storage Pattern: EFS, Redis, and S3',
       excerpt: 'Why a small PHP application can stay on a simple EC2 and Nginx stack, an HRMS can use Docker Compose, and a multi-service ERP may benefit from Kubernetes.',
       readTime: '9 min read',
       tags: ['AWS Architecture', 'Docker', 'Kubernetes', 'Trade-offs'],
@@ -35,7 +35,7 @@ export function BlogSection() {
       category: 'Architecture'
     },
     {
-      title: 'Cost Optimization Through Measurement, Not Guesswork',
+      title: 'Designing SSL Certificate Expiry Monitoring with AWS Lambda and SNS',
       excerpt: 'A practical approach to right-sizing EC2 from observed utilization, using Reserved Instances for stable workloads, moving suitable Windows workloads to Linux, and using AWS credits responsibly.',
       readTime: '7 min read',
       tags: ['AWS Cost', 'EC2', 'Linux', 'Optimization'],
