@@ -2,50 +2,46 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
+import { Clock, ArrowRight, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function BlogSection() {
   const blogPosts = [
     {
-      title: 'Fixing AWS EFS Latency: Why ElastiCache & S3 are Better for Sessions & Uploads',
-      excerpt: 'Deep dive into AWS EFS performance issues and why ElastiCache and S3 provide superior solutions for session management and file uploads in production environments.',
-      date: '2024-01-15',
+      title: 'From Third-Party Azure Hosting to Company-Managed AWS',
+      excerpt: 'A practical migration story: inventorying workloads, establishing source control, moving applications in phases, validating the AWS environment, and modernizing only after the initial move is stable.',
       readTime: '8 min read',
-      tags: ['EFS Performance', 'AWS ElastiCache', 'Cloud Optimization'],
-      keywords: 'EFS Performance, AWS ElastiCache, Cloud Optimization, S3 vs EFS, Session Management',
-      slug: 'aws-efs-latency-solutions',
-      category: 'Cloud Architecture'
-    },
-    {
-      title: 'How I Automated SSL Certificate Expiry Monitoring with AWS Lambda & SNS',
-      excerpt: 'Step-by-step guide to building a serverless SSL certificate monitoring system that prevents unexpected certificate expirations in production.',
-      date: '2024-01-08',
-      readTime: '12 min read',
-      tags: ['AWS Lambda', 'Serverless', 'Automation'],
-      keywords: 'AWS Lambda Project, Serverless Automation, Cloud Monitoring, SSL Certificate Management',
-      slug: 'ssl-certificate-monitoring',
-      category: 'Automation'
-    },
-    {
-      title: 'Lessons Learned as the First DevOps Engineer in My Company',
-      excerpt: 'My journey from fresher to lead DevOps engineer, including challenges faced, solutions implemented, and career growth tips for aspiring cloud professionals.',
-      date: '2023-12-20',
-      readTime: '10 min read',
-      tags: ['Career', 'DevOps Journey', 'Leadership'],
-      keywords: 'DevOps Career, Cloud Journey, Freshers in DevOps, AWS Projects for Beginners, DevOps Leadership',
+      tags: ['AWS Migration', 'Cloud Operations', 'Modernization'],
+      keywords: 'Azure to AWS, workload discovery, lift and shift, migration validation, cloud modernization',
       slug: 'first-devops-engineer-lessons',
-      category: 'Career'
+      category: 'Cloud Migration'
     },
     {
-      title: 'CI/CD for 30+ PHP Applications with GitLab & AWS',
-      excerpt: 'Complete guide to implementing robust CI/CD pipelines for multiple PHP applications using GitLab CI and AWS services for automated testing and deployment.',
-      date: '2023-12-10',
-      readTime: '15 min read',
-      tags: ['CI/CD', 'GitLab', 'PHP', 'AWS'],
-      keywords: 'DevOps Automation, Continuous Integration, Continuous Deployment, AWS GitLab Pipeline, PHP CI/CD',
+      title: 'Building a Self-Hosted GitLab and CI/CD Foundation',
+      excerpt: 'How source control, GitLab Runners, repository permissions, backups, and Jenkins/GitLab/GitHub Actions workflows create a safer path from code changes to production releases.',
+      readTime: '10 min read',
+      tags: ['GitLab', 'Jenkins', 'CI/CD', 'Git'],
+      keywords: 'Self-hosted GitLab, GitLab Runners, Jenkins, GitHub Actions, deployment workflows',
       slug: 'php-cicd-gitlab-aws',
-      category: 'DevOps'
+      category: 'DevOps Engineering'
+    },
+    {
+      title: 'Choosing the Right Deployment Pattern for Each Application',
+      excerpt: 'Why a small PHP application can stay on a simple EC2 and Nginx stack, an HRMS can use Docker Compose, and a multi-service ERP may benefit from Kubernetes.',
+      readTime: '9 min read',
+      tags: ['AWS Architecture', 'Docker', 'Kubernetes', 'Trade-offs'],
+      keywords: 'EC2, LEMP, Docker Compose, Kubernetes, workload-based architecture',
+      slug: 'aws-efs-latency-solutions',
+      category: 'Architecture'
+    },
+    {
+      title: 'Cost Optimization Through Measurement, Not Guesswork',
+      excerpt: 'A practical approach to right-sizing EC2 from observed utilization, using Reserved Instances for stable workloads, moving suitable Windows workloads to Linux, and using AWS credits responsibly.',
+      readTime: '7 min read',
+      tags: ['AWS Cost', 'EC2', 'Linux', 'Optimization'],
+      keywords: 'EC2 right-sizing, Reserved Instances, Windows to Linux, AWS Activate, cost management',
+      slug: 'ssl-certificate-monitoring',
+      category: 'Cloud Operations'
     }
   ];
 
@@ -59,10 +55,10 @@ export function BlogSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#142629] mb-4">Latest Blog Posts</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#142629] mb-4">Engineering Notes & Field Guides</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-[#0f766e] to-[#f4a261] mx-auto mb-4"></div>
           <p className="text-lg text-[#61736f] max-w-3xl mx-auto">
-            Insights, tutorials, and lessons learned from real-world cloud infrastructure projects and DevOps implementations.
+            Practical notes from cloud migrations, delivery automation, workload architecture, and operating AWS infrastructure.
           </p>
         </motion.div>
 
@@ -82,14 +78,7 @@ export function BlogSection() {
                   <span className="px-3 py-1 bg-[#e2f2ed] text-[#0f766e] text-xs font-medium rounded-full">
                     {post.category}
                   </span>
-                  <div className="flex items-center text-[#71817d] text-sm">
-                    <Calendar className="w-4 h-4 mr-1" />
-                    {new Date(post.date).toLocaleDateString('en-US', { 
-                      year: 'numeric', 
-                      month: 'short', 
-                      day: 'numeric' 
-                    })}
-                  </div>
+
                   <div className="flex items-center text-[#71817d] text-sm">
                     <Clock className="w-4 h-4 mr-1" />
                     {post.readTime}
