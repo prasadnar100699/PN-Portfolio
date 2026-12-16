@@ -9,36 +9,32 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const blogPosts = [
     {
-      title: 'How I Automated SSL Certificate Expiry Monitoring with AWS Lambda & SNS',
-      excerpt: 'Step-by-step guide to building a serverless SSL certificate monitoring system that prevents unexpected certificate expirations in production environments.',
-      tags: ['AWS Lambda', 'Serverless', 'Automation'],
-      keywords: 'AWS Lambda Project, Serverless Automation, Cloud Monitoring, SSL Certificate Management',
-      slug: 'ssl-certificate-monitoring',
-      category: 'Automation'
-    },
-    {
-      title: 'Fixing AWS EFS Latency: Why ElastiCache & S3 are Better for Sessions & Uploads',
-      excerpt: 'Deep dive into AWS EFS performance issues and why ElastiCache and S3 provide superior solutions for session management and file uploads in production environments.',
-      tags: ['EFS Performance', 'AWS ElastiCache', 'Cloud Optimization'],
-      keywords: 'EFS Performance, AWS ElastiCache, Cloud Optimization, S3 vs EFS, Session Management',
-      slug: 'aws-efs-latency-solutions',
-      category: 'Cloud Architecture'
-    },
-    {
-      title: 'Lessons Learned as the First DevOps Engineer in My Company',
-      excerpt: 'My journey from fresher to lead DevOps engineer, including challenges faced, solutions implemented, and career growth tips for aspiring cloud professionals.',
-      tags: ['Career', 'DevOps Journey', 'Leadership'],
-      keywords: 'DevOps Career, Cloud Journey, Freshers in DevOps, AWS Projects for Beginners, DevOps Leadership',
+      title: 'From Third-Party Azure Hosting to Company-Managed AWS',
+      excerpt: 'A phased migration approach covering workload discovery, source control, lift-and-shift, validation, stabilization, and application-specific modernization.',
+      tags: ['AWS Migration', 'Cloud Operations', 'Modernization'],
       slug: 'first-devops-engineer-lessons',
-      category: 'Career'
+      category: 'Cloud Migration'
     },
     {
-      title: 'CI/CD for 30+ PHP Applications with GitLab & AWS',
-      excerpt: 'Complete guide to implementing robust CI/CD pipelines for multiple PHP applications using GitLab CI and AWS services for automated testing and deployment.',
-      tags: ['CI/CD', 'GitLab', 'PHP', 'AWS'],
-      keywords: 'DevOps Automation, Continuous Integration, Continuous Deployment, AWS GitLab Pipeline, PHP CI/CD',
+      title: 'Building a Self-Hosted GitLab and CI/CD Foundation',
+      excerpt: 'Repository administration, GitLab Runners, access controls, backups, and repeatable delivery workflows using Jenkins, GitLab CI/CD, and GitHub Actions.',
+      tags: ['GitLab', 'Jenkins', 'CI/CD', 'Git'],
       slug: 'php-cicd-gitlab-aws',
-      category: 'DevOps'
+      category: 'DevOps Engineering'
+    },
+    {
+      title: 'Choosing the Right Deployment Pattern for Each Application',
+      excerpt: 'A comparison of lightweight EC2/LEMP hosting, Docker Compose, and Kubernetes based on application complexity and operational needs.',
+      tags: ['AWS Architecture', 'Docker', 'Kubernetes'],
+      slug: 'aws-efs-latency-solutions',
+      category: 'Architecture'
+    },
+    {
+      title: 'Cost Optimization Through Measurement, Not Guesswork',
+      excerpt: 'EC2 right-sizing from utilization data, Reserved Instances for stable workloads, suitable Windows-to-Linux migrations, and responsible AWS credit usage.',
+      tags: ['AWS Cost', 'EC2', 'Linux', 'Optimization'],
+      slug: 'ssl-certificate-monitoring',
+      category: 'Cloud Operations'
     }
   ];
 
@@ -46,10 +42,10 @@ export default function BlogPage() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pt-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Technical Blog</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Engineering Notes & Field Guides</h1>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-500 mx-auto mb-4"></div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Insights, tutorials, and lessons learned from real-world cloud infrastructure projects and DevOps implementations.
+            Practical notes from cloud migrations, delivery automation, workload architecture, and operating AWS infrastructure.
           </p>
         </div>
 
