@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Cloud, Server, Shield, Code, GitBranch, Database, Workflow } from 'lucide-react';
 
 const skillGroups = [
-  { category: 'AWS Cloud', icon: Cloud, items: ['EC2, VPC, IAM', 'S3, RDS, EFS', 'ALB, Route 53, CloudFront', 'CloudWatch, Lambda', 'AWS Organizations'] },
+  { category: 'AWS Cloud', icon: Cloud, items: ['EC2, VPC, IAM', 'S3, RDS, EFS', 'ALB, Route 53, CloudFront', 'CloudWatch, Lambda', 'AWS account operations'] },
   { category: 'Containers & Orchestration', icon: Server, items: ['Docker & Docker Compose', 'Multi-stage Docker builds', 'Kubernetes workloads', 'Deployments, Services, Ingress', 'ConfigMaps & Secrets'] },
   { category: 'CI/CD & GitOps', icon: Workflow, items: ['Jenkins', 'GitLab CI/CD', 'GitHub Actions', 'Git, GitHub & GitLab administration', 'ArgoCD & Helm'] },
   { category: 'Infrastructure Automation', icon: GitBranch, items: ['Terraform & modules', 'Ansible', 'Infrastructure provisioning', 'Configuration automation', 'Bash & Python scripting'] },
@@ -25,11 +25,11 @@ export function AboutSection() {
 
         <div className="mb-14 grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
           <motion.div initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="rounded-2xl border border-[#e6e0d3] bg-[#f1eee5] p-7 sm:p-9">
-            <h3 className="text-xl font-bold text-[#142629]">From cloud migration to platform engineering</h3>
+            <h3 className="text-xl font-bold text-[#142629]">Building the cloud and DevOps foundation</h3>
             <div className="mt-5 space-y-4 text-sm leading-7 text-[#61736f] sm:text-base">
-              <p>I am a Cloud & DevOps Engineer at Tej IT Solutions, where I took ownership of establishing the organization’s cloud and DevOps foundation as its first and sole cloud engineer.</p>
-              <p>My work has included moving workloads from a third-party Azure hosting provider to company-managed AWS, introducing source control and self-hosted GitLab, and standardizing application delivery with containers and CI/CD automation.</p>
-              <p>I work across business applications including HRMS, Payroll, Enterprise ERP, Pharmaceutical ERP, and Sales Management platforms. I enjoy solving practical infrastructure problems through automation, clear architecture, operational visibility, and sensible cost decisions.</p>
+              <p>I am a Cloud & DevOps Engineer at Tej IT Solutions and the company’s first and sole cloud engineer. My role has covered the full operational journey: understanding existing applications, moving workloads under company-managed AWS, and creating the source-control and deployment practices needed to operate them consistently.</p>
+              <p>The migration was deliberately phased. I first recreated existing environments on AWS to reduce change risk, validated the workloads, and then improved individual applications where the requirements justified it. Alongside that, I introduced Git and GitHub, built an on-premises self-hosted GitLab platform with runners and access controls, and used Jenkins, GitLab CI/CD, and GitHub Actions for delivery workflows.</p>
+              <p>My project work spans HRMS and Payroll, Enterprise ERP, a pharmaceutical ERP for a Burundi-based client, BDM and Sales Management, and PHP web applications. The common thread is choosing the simplest architecture that meets the workload: a lightweight EC2/LEMP setup for a small PHP app, Docker Compose for an application stack, and Kubernetes for a multi-service platform where independent deployment is useful. I focus on operational clarity, monitoring, and cost-aware decisions rather than adding complexity for its own sake.</p>
             </div>
           </motion.div>
 
