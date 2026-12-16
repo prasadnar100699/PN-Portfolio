@@ -8,12 +8,12 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   metadataBase: new URL('https://prasadnarkhede.netlify.app'),
   title: 'Prasad Narkhede | Cloud & DevOps Engineer',
-  description: 'Cloud & DevOps Engineer in Pune, India. AWS infrastructure, Azure-to-AWS migration, CI/CD automation, Docker, Kubernetes, Terraform, GitLab, and monitoring.',
+  description: 'Cloud & DevOps Engineer based in Pune, India, focused on AWS infrastructure, cloud migration, CI/CD automation, Docker, Kubernetes, Terraform, and production monitoring.',
   keywords: ['Cloud Engineer', 'DevOps Engineer', 'AWS', 'EC2', 'VPC', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'GitLab CI/CD', 'Prometheus', 'Grafana'],
   authors: [{ name: 'Prasad Narkhede' }],
   openGraph: {
     title: 'Prasad Narkhede | Cloud & DevOps Engineer',
-    description: 'AWS infrastructure, cloud migration, CI/CD automation, containers, and infrastructure as code.',
+    description: 'Cloud infrastructure, automation, and platform engineering with AWS, Docker, Kubernetes, and Terraform.',
     url: 'https://prasadnarkhede.netlify.app',
     siteName: 'Prasad Narkhede Portfolio',
     locale: 'en_IN',
