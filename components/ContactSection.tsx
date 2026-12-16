@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
+const RESUME_URL = 'https://raw.githubusercontent.com/prasadnar100699/PN-Portfolio/main/public/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
 
 export function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
