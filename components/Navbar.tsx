@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Download, Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Download, Menu, X, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   const navItems = [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
@@ -19,109 +20,41 @@ export function Navbar() {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    setIsMobileMenuOpen(false);
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-2"
-          >
-            <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">PN</span>
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-gray-900">Prasad Narkhede</h1>
-              <p className="text-xs text-gray-600">Cloud & DevOps Engineer</p>
-            </div>
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <motion.button
-                key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                whileHover={{ y: -2 }}
-                className="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium"
-              >
-                {item.label}
-              </motion.button>
-            ))}
+    <motion.nav initial={{ y: -70 }} animate={{ y: 0 }} className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${isScrolled ? 'border-slate-200 bg-white/95 shadow-sm backdrop-blur-lg' : 'border-white/10 bg-slate-950/75 backdrop-blur-md'}`}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between py-3">
+          <a href="#home" onClick={(event) => { event.preventDefault(); scrollToSection('#home'); }} className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-sm font-bold text-white shadow-lg shadow-blue-500/20">PN</span>
+            <span><span className={`block text-sm font-bold ${isScrolled ? 'text-slate-900' : 'text-white'}`}>Prasad Narkhede</span><span className={`block text-xs ${isScrolled ? 'text-slate-500' : 'text-slate-400'}`}>Cloud & DevOps Engineer</span></span>
+          </a>
+          <div className="hidden items-center gap-7 md:flex">
+            {navItems.map(item => <button key={item.href} onClick={() => scrollToSection(item.href)} className={`text-sm font-medium transition-colors ${isScrolled ? 'text-slate-600 hover:text-blue-600' : 'text-slate-300 hover:text-white'}`}>{item.label}</button>)}
           </div>
-
-          <div className="hidden md:flex items-center space-x-4">
-            <Button
-              onClick={() => window.open('/resume/Prasad_Narkhede_AWSCloud.pdf', '_blank')}
-              className="bg-orange-500 hover:bg-orange-600 text-white"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              Download Resume
-            </Button>
+          <div className="hidden items-center gap-3 md:flex">
+            <a href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer" aria-label="GitHub" className={`rounded-lg p-2 ${isScrolled ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-300 hover:bg-white/10'}`}><Github className="h-5 w-5"/></a>
+            <Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} size="sm" className="bg-blue-600 text-white hover:bg-blue-500"><Download className="mr-2 h-4 w-4"/>Resume</Button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden"
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <Button variant="ghost" size="sm" onClick={() => setIsMobileMenuOpen(value => !value)} className={`md:hidden ${isScrolled ? 'text-slate-800' : 'text-white hover:bg-white/10 hover:text-white'}`} aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}>
+            {isMobileMenuOpen ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
           </Button>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-200 pb-4"
-          >
-            {navItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left py-2 px-4 text-gray-700 hover:bg-gray-50 hover:text-blue-600"
-              >
-                {item.label}
-              </button>
-            ))}
-            <div className="px-4 pt-4">
-              <Button
-                onClick={() => window.open('/resume/Prasad_Narkhede_AWSCloud.pdf', '_blank')}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white"
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Download Resume
-              </Button>
-            </div>
-          </motion.div>
-        )}
+        <AnimatePresence>
+          {isMobileMenuOpen && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-slate-200 bg-white pb-4 md:hidden">
+            {navItems.map(item => <button key={item.href} onClick={() => scrollToSection(item.href)} className="block w-full px-3 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">{item.label}</button>)}
+            <div className="px-3 pt-3"><Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} className="w-full bg-blue-600 text-white hover:bg-blue-500"><Download className="mr-2 h-4 w-4"/>Download resume</Button></div>
+          </motion.div>}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );
