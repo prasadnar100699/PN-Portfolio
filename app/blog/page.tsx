@@ -16,21 +16,21 @@ export default function BlogPage() {
       category: 'Cloud Migration'
     },
     {
-      title: 'Building a Self-Hosted GitLab and CI/CD Foundation',
+      title: 'Repeatable CI/CD for PHP Applications with GitLab and AWS',
       excerpt: 'Repository administration, GitLab Runners, access controls, backups, and repeatable delivery workflows using Jenkins, GitLab CI/CD, and GitHub Actions.',
       tags: ['GitLab', 'Jenkins', 'CI/CD', 'Git'],
       slug: 'php-cicd-gitlab-aws',
       category: 'DevOps Engineering'
     },
     {
-      title: 'Choosing the Right Deployment Pattern for Each Application',
+      title: 'Choosing the Right Storage Pattern: EFS, Redis, and S3',
       excerpt: 'A comparison of lightweight EC2/LEMP hosting, Docker Compose, and Kubernetes based on application complexity and operational needs.',
       tags: ['AWS Architecture', 'Docker', 'Kubernetes'],
       slug: 'aws-efs-latency-solutions',
       category: 'Architecture'
     },
     {
-      title: 'Cost Optimization Through Measurement, Not Guesswork',
+      title: 'Designing SSL Certificate Expiry Monitoring with AWS Lambda and SNS',
       excerpt: 'EC2 right-sizing from utilization data, Reserved Instances for stable workloads, suitable Windows-to-Linux migrations, and responsible AWS credit usage.',
       tags: ['AWS Cost', 'EC2', 'Linux', 'Optimization'],
       slug: 'ssl-certificate-monitoring',
