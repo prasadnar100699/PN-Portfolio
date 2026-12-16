@@ -17,125 +17,86 @@ const sections = [
 ];
 
 const post = {
-  title: 'Lessons Learned as the First DevOps Engineer in My Company',
-  tags: ['DevOps', 'AWS', 'CI/CD', 'Cloud Architecture'],
-  category: 'DevOps',
+  title: 'Repeatable CI/CD for PHP Applications with GitLab and AWS',
+  tags: ['GitLab CI/CD', 'PHP', 'AWS', 'Docker', 'Jenkins'],
+  category: 'DevOps Engineering',
   content: `
-# Lessons Learned as the First DevOps Engineer in My Company
+# Repeatable CI/CD for PHP Applications with GitLab and AWS
 
 ## Introduction
 
-When I started as a fresher Cloud & DevOps Engineer, I had no senior DevOps colleagues to guide me. I was the first and only DevOps resource in the company, tasked with managing AWS infrastructure, improving deployments, and solving critical issues.
+PHP applications are often deployed by copying files directly to a server. That can work for a single small application, but it becomes difficult to manage when several repositories, environments, and release schedules are involved.
 
-This meant I had to wear multiple hats—infrastructure architect, security engineer, automation specialist, and at times, a firefighter during production incidents.
-
-Here’s my journey: the challenges I faced, the solutions I implemented, and the lessons I learned while introducing DevOps practices from scratch.
+A reliable pipeline should make the release process visible and repeatable: code is versioned, a change is validated, an artifact is prepared, and deployment follows a known procedure.
 
 ## Challenges Faced
 
-### 1. No Existing Infrastructure Standards
+### Code and deployment steps are disconnected
 
-- There were no defined VPC structures, IAM policies, or backup strategies.
-- Applications were deployed directly on EC2 without clear networking rules.
-- No documentation for infrastructure or processes.
+When source code is not consistently version-controlled, it is difficult to identify exactly what changed or reproduce a previous release.
 
-### 2. Security Risks
+### Manual file uploads are fragile
 
-- IAM users had over-permissive access (AdministratorAccess everywhere).
-- No Web Application Firewall (WAF) to protect web apps.
-- Weak network segmentation → all workloads exposed to public internet.
+File-by-file copying can leave an application in a mixed state if a deployment is interrupted. It also makes the release process dependent on individual knowledge.
 
-### 3. Manual Deployments
+### Multiple applications need consistent practices
 
-- More than 30 PHP applications were deployed manually by developers.
-- Code was uploaded directly to servers using FTP or SCP.
-- No CI/CD pipelines → frequent human errors, downtime during deployments.
-
-### 4. Cost Issues
-
-- Infrastructure was overprovisioned (large EC2 instances running 24/7).
-- No auto-scaling or reserved instances.
-- Monthly AWS bills were unnecessarily high.
+Each application may have its own runtime, environment variables, web-server configuration, and deployment requirements. The goal is to standardize the workflow while keeping application-specific configuration separate.
 
 ## Solutions Implemented
 
-To tackle these issues, I gradually introduced modern DevOps practices and redesigned the company’s AWS environment.
+### 1. Put the application in Git
 
-### 1. Designed Multi-App AWS Architecture
+Use a repository for each application, with a clear branch and release strategy. Keep application code and deployment configuration under version control, but never commit credentials or production secrets.
 
-Implemented a scalable architecture with:
+A self-hosted GitLab platform provides repository management and runners under the organization's control. GitHub Actions and Jenkins can also be used where they fit the repository and delivery environment.
 
-- Auto Scaling Group (ASG) for web apps.
-- Application Load Balancer (ALB) with path-based routing.
-- Amazon RDS (MySQL, Multi-AZ) for reliability.
-- Amazon EFS for shared code/configs.
-- Amazon ElastiCache (Redis) for sessions & caching.
+### 2. Define pipeline stages
 
-**Result** → Achieved 99.9% uptime and improved scalability.
+A practical pipeline can follow this sequence:
 
-### 2. Introduced GitLab CI/CD & Mattermost EE
+1. Check out the selected commit.
+2. Validate PHP syntax and run the available automated tests.
+3. Install production dependencies with Composer.
+4. Build a release artifact or Docker image.
+5. Store the artifact with an immutable version or commit identifier.
+6. Deploy to the target environment.
+7. Run a smoke test and report the deployment result.
 
-- Deployed GitLab CE on AWS EC2 for centralized version control.
-- Configured GitLab Runners for CI/CD pipelines.
-- Integrated Mattermost Enterprise Edition for team collaboration.
+Not every legacy PHP application will have a test suite on day one. Start with repeatable packaging and deployment, then add automated checks as the application becomes easier to test.
 
-**Result** → Fully automated deployments, improved developer communication.
+### 3. Keep environment configuration separate
 
-### 3. Implemented Monitoring & Automation
+Production database credentials, API keys, and other secrets belong in protected CI/CD variables or a dedicated secret store. Environment-specific configuration should not be baked into a source-code release.
 
-- Built SSL certificate expiry monitoring using Lambda + SNS (no expired certs).
-- Set up AWS Backup for RDS, EFS, and EC2 AMIs.
-- Introduced CloudWatch dashboards & alerts for proactive monitoring.
+### 4. Make deployment recoverable
 
-### 4. Optimized Costs
+Avoid deploying an untraceable `latest` artifact. Keep a known-good release so that a failed deployment can be rolled back to the previous version.
 
-- Migrated from GoDaddy DNS → AWS Route 53 (better integration with ACM & ALB).
-- Right-sized EC2 instances and introduced ASG scaling policies.
-- Achieved ~40% cost savings without impacting performance.
+For file-based deployments, use a release directory and switch the active release only after the new files are ready. For containerized applications, deploy a versioned image tag and retain the previous image for rollback.
+
+### 5. Treat AWS infrastructure as part of the workflow
+
+The deployment target may be an EC2 instance behind Nginx or Apache, or a container-based runtime. Use IAM permissions scoped to the deployment task, restrict inbound access with security groups, and monitor the application after release.
 
 ## Lessons Learned
 
-Being the first DevOps engineer in a company taught me lessons beyond technology:
-
-### 1. Ownership Matters
-
-- With no seniors to escalate issues to, I had to take ownership of everything—from design to incident management.
-- This built confidence and problem-solving skills early in my career.
-
-### 2. Documentation is Key
-
-- Writing ADR (Architecture Decision Records) and NFRs (Non-Functional Requirements) made my designs defendable and repeatable.
-- Good documentation helped other teams understand decisions and follow standards.
-
-### 3. Automation First Mindset
-
-- Every manual process eventually became a bottleneck.
-- From deployments to SSL monitoring → I automated everything possible.
-- Automation reduced errors, saved time, and improved consistency.
-
-### 4. Security Cannot Be an Afterthought
-
-- Initially, IAM and networking were too open.
-- By enforcing least privilege IAM, SG restrictions, and WAF rules, I built a secure baseline.
-
-### 5. Communication with Developers is Critical
-
-- DevOps is not just tools → it’s about collaboration.
-- Introducing GitLab + Mattermost transformed how developers worked together.
+- **Version control comes first:** a pipeline is only as reliable as the source and configuration it deploys.
+- **Build once, promote the same artifact:** avoid rebuilding different binaries for each environment.
+- **Keep secrets out of Git:** use protected variables or a secret-management service.
+- **Make rollback part of the design:** a release is not complete until recovery is understood.
+- **Standardize the workflow, not the application:** legacy and modern PHP applications may need different packaging and runtime approaches.
 
 ## Key Outcomes
 
-- ✅ Established company-wide DevOps culture from scratch.
-- ✅ Achieved 99.9% uptime with robust AWS architecture.
-- ✅ Reduced AWS costs by ~40% through right-sizing & auto-scaling.
-- ✅ Eliminated expired SSL certs with serverless monitoring.
-- ✅ Standardized deployments across 30+ apps using GitLab CI/CD.
+A Git-based pipeline gives the team a consistent path from code change to deployment, improves traceability, and reduces dependence on manual server-side steps. The exact stages should be adapted to each application's runtime, test coverage, and hosting model.
 
 ## Tools & Services Used
 
-- **AWS** → EC2, ASG, ALB, RDS, EFS, ElastiCache, Route 53, Lambda, SNS, CloudWatch, AWS Backup.
-- **DevOps Tools** → GitLab CE, GitLab CI/CD, Mattermost EE, Docker.
-- **Security** → IAM (least privilege), ACM TLS, WAF, SCPs in AWS Organizations.
+- **Source control:** Git, GitHub, self-hosted GitLab.
+- **CI/CD:** GitLab CI/CD, GitLab Runners, Jenkins, GitHub Actions.
+- **Application delivery:** PHP, Composer, Docker, Docker Compose.
+- **Cloud & hosting:** AWS EC2, IAM, security groups, Nginx, Apache.
   `,
 };
 
