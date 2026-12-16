@@ -81,7 +81,7 @@ export function ProjectsSection() {
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="mb-12 text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[.22em] text-[#0f766e]">Selected work</p>
           <h2 className="text-3xl font-bold tracking-tight text-[#142629] md:text-4xl">Projects & Engineering Work</h2>
-          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-blue-600" />
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-[#0f766e]" />
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#61736f]">A selection of professional application deployments, cloud architecture work, and independent engineering projects.</p>
         </motion.div>
 
@@ -102,7 +102,7 @@ export function ProjectsSection() {
                   <div className="flex gap-3 border-t border-[#ece7dc] pt-4">
                     {project.href && <Button size="sm" variant="outline" className="flex-1 border-[#d6cdbd]" onClick={() => window.location.assign(project.href)}><ExternalLink className="mr-2 h-4 w-4"/>Case study</Button>}
                     {project.github && <Button size="sm" className="flex-1 bg-[#102426] text-white hover:bg-[#24514e]" onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}><Github className="mr-2 h-4 w-4"/>GitHub</Button>}
-                    {!project.href && !project.github && <span className="text-xs text-slate-400">Project overview</span>}
+                    {!project.href && !project.github && <span className="text-xs text-[#71817d]">Project overview</span>}
                   </div>
                 </div>
               </motion.article>
