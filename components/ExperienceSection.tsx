@@ -57,6 +57,24 @@ export function ExperienceSection() {
             </div>
           </div>
         </motion.article>
+
+        <motion.article initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55, delay: .08 }} className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Earlier experience</p>
+              <h3 className="mt-1 text-lg font-bold text-slate-900">Software Trainee</h3>
+              <p className="text-sm font-medium text-slate-700">Edmuler Digital Solutions</p>
+            </div>
+            <div className="text-sm text-slate-500 sm:text-right">
+              <p className="flex items-center gap-2 sm:justify-end"><Calendar className="h-4 w-4" />May 2024 – Jan 2025</p>
+              <p className="mt-1 flex items-center gap-2 sm:justify-end"><MapPin className="h-4 w-4" />India</p>
+            </div>
+          </div>
+          <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+            <li>• Contributed to the Accounts module of a college ERP application.</li>
+            <li>• Worked with CI/CD automation and GitHub Actions as part of the development workflow.</li>
+          </ul>
+        </motion.article>
       </div>
     </section>
   );
