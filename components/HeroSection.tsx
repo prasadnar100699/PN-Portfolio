@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Download, Linkedin, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
+const RESUME_URL = 'https://raw.githubusercontent.com/prasadnar100699/PN-Portfolio/main/public/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
 
 export function HeroSection() {
   const scrollToProjects = () => {
