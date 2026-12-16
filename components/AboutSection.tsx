@@ -60,6 +60,14 @@ export function AboutSection() {
             })}
           </div>
         </motion.div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-[#e6e0d3] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#0f766e]">Education</p>
+            <p className="mt-1 text-sm font-semibold text-[#142629]">B.Sc. Computer Science</p>
+            <p className="text-sm text-[#61736f]">M.J. College, Jalgaon · KBC North Maharashtra University · 2017–2022</p>
+          </div>
+        </div>
       </div>
     </section>
   );
