@@ -14,7 +14,7 @@ export function HeroSection() {
 
   const floatingIcons = [
     { Icon: Cloud, className: 'left-8 top-24 text-teal-200', delay: 0 },
-    { Icon: Server, className: 'right-10 top-36 text-emerald-300', delay: 0.4 },
+    { Icon: Server, className: 'right-10 top-36 text-[#8de5d7]', delay: 0.4 },
     { Icon: Zap, className: 'left-16 bottom-28 text-amber-300', delay: 0.8 },
     { Icon: GitBranch, className: 'right-20 bottom-32 text-violet-300', delay: 1.2 },
     { Icon: Box, className: 'left-1/4 top-1/3 text-sky-300', delay: 1.6 },
@@ -37,7 +37,7 @@ export function HeroSection() {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_.7fr]">
         <div className="text-center lg:text-left">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-teal-300/10 px-4 py-2 text-sm text-emerald-300">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-sm text-[#8de5d7]">
             <span className="h-2 w-2 rounded-full bg-teal-300" />
             Cloud & DevOps Engineer · Pune, India
           </motion.div>
@@ -60,15 +60,15 @@ export function HeroSection() {
           </motion.div>
           <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-[#b6c7c1] lg:justify-start">
             <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://www.linkedin.com/in/prasad-narkhede-b14688164" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4" /> LinkedIn</a>
-            <span className="text-slate-700">/</span>
+            <span className="text-[#b6c7c1]">/</span>
             <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> GitHub</a>
-            <span className="text-slate-700">/</span>
+            <span className="text-[#b6c7c1]">/</span>
             <a className="transition hover:text-white" href="mailto:narkhedeprasad8@gmail.com">narkhedeprasad8@gmail.com</a>
           </div>
         </div>
 
         <motion.div initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .2 }} className="mx-auto w-full max-w-md">
-          <div className="rounded-2xl border border-[#355456] bg-[#183537]/90 p-5 shadow-2xl shadow-blue-950/40 backdrop-blur">
+          <div className="rounded-2xl border border-[#355456] bg-[#183537]/90 p-5 shadow-2xl shadow-[#071b1d]/50 backdrop-blur">
             <div className="mb-5 flex items-center justify-between border-b border-[#355456] pb-4">
               <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-teal-300"/></div>
               <span className="font-mono text-xs text-[#8aa09d]">engineering.profile</span>
@@ -80,21 +80,21 @@ export function HeroSection() {
                 ['delivery', 'CI/CD & automation', 'text-[#8de5d7]'],
                 ['containers', 'Docker & Kubernetes', 'text-sky-300'],
                 ['iac', 'Terraform & Ansible', 'text-violet-300'],
-                ['observability', 'Prometheus & Grafana', 'text-emerald-300'],
+                ['observability', 'Prometheus & Grafana', 'text-[#8de5d7]'],
               ].map(([key, value, color]) => (
                 <div key={key} className="flex items-center gap-3 rounded-lg border border-[#355456] bg-[#102426]/70 px-3 py-3">
                   <span className={color}>›</span><span className="text-[#8aa09d]">{key.padEnd(13, ' ')}</span><span className="text-[#f5f2e9]">{value}</span>
                 </div>
               ))}
               <div className="border-t border-[#355456] pt-4 text-xs leading-6 text-[#b6c7c1]">
-                <span className="text-emerald-300">status:</span> building, automating, improving
+                <span className="text-[#8de5d7]">status:</span> building, automating, improving
               </div>
             </div>
           </div>
         </motion.div>
       </div>
       <div className="absolute bottom-6 left-0 right-0 hidden justify-center gap-3 px-4 text-xs text-[#8aa09d] md:flex">
-        {['Cloud infrastructure', 'Automation', 'CI/CD', 'Infrastructure as Code', 'Observability'].map((item) => <span key={item} className="rounded-full border border-[#355456] bg-slate-900/50 px-3 py-1.5">{item}</span>)}
+        {['Cloud infrastructure', 'Automation', 'CI/CD', 'Infrastructure as Code', 'Observability'].map((item) => <span key={item} className="rounded-full border border-[#355456] bg-[#183537]/70 px-3 py-1.5">{item}</span>)}
       </div>
     </section>
   );
