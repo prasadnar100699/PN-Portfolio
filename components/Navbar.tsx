@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Menu, X, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
+const RESUME_URL = 'https://raw.githubusercontent.com/prasadnar100699/PN-Portfolio/main/public/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
