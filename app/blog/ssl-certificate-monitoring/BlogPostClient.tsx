@@ -18,156 +18,90 @@ const sections = [
 ];
 
 const post = {
-  title: 'How I Automated SSL Certificate Expiry Monitoring with AWS Lambda & SNS',
-  date: '2024-01-08', // Kept in object but not rendered
-  readTime: '12 min read', // Kept in object but not rendered
-  tags: ['AWS Lambda', 'Serverless', 'Automation'],
-  category: 'Automation',
+  title: 'Designing SSL Certificate Expiry Monitoring with AWS Lambda and SNS',
+  tags: ['AWS Lambda', 'Amazon EventBridge', 'Amazon SNS', 'CloudWatch'],
+  category: 'Cloud Operations',
   content: `
-# How I Automated SSL Certificate Expiry Monitoring with AWS Lambda & SNS
+# Designing SSL Certificate Expiry Monitoring with AWS Lambda and SNS
 
 ## Introduction
 
-SSL/TLS certificates are mission-critical for any production application. A single expired certificate can:
+An expired TLS certificate can interrupt HTTPS access and create an avoidable production incident. Certificate expiry should therefore be treated as an operational signal, not something that depends on someone remembering to open a console.
 
-- Break HTTPS connections.
-- Cause application downtime.
-- Impact customer trust and business reputation.
-
-In my early days managing AWS infrastructure, I realized SSL management was a blind spot in operations. Certificates were being renewed manually, and some staging certificates even expired without notice.
-
-To eliminate this risk, I built a serverless SSL expiry monitoring system using AWS Lambda, EventBridge, and SNS. Since then, we have achieved zero expired certificates across multiple production and staging environments.
+A lightweight monitoring workflow can periodically inspect certificate metadata and notify the responsible team before expiry.
 
 ## The Problem
 
-### Manual Certificate Tracking
+### Certificates are easy to overlook
 
-- Teams maintained spreadsheets to track expiry dates.
-- Developers often forgot to renew staging certs.
-- High risk of production downtime.
+Certificates may be attached to different applications, load balancers, and domains. Imported certificates can also be managed separately from certificates issued directly through AWS Certificate Manager.
 
-### No Centralized Alert System
+### Manual checks do not scale well
 
-- ACM-issued certificates were monitored in the console only.
-- Imported certificates (e.g., GoDaddy, DigiCert) were often overlooked.
-- No email/SMS alerts before expiry.
-
-### Need for Automation
-
-- Required a serverless, low-maintenance solution.
-- Must monitor all certificates (ACM + imported).
-- Alerts should trigger well before expiry (15 days).
+A spreadsheet or occasional console review can become stale. A useful monitor needs a schedule, a consistent expiry threshold, and a notification path that reaches an owner.
 
 ## The Solution
 
-I implemented a serverless monitoring pipeline using AWS services:
+A serverless monitoring pattern can use AWS Lambda, EventBridge, SNS, and CloudWatch.
 
-### 1. AWS Lambda Function
+### 1. Discover the certificates
 
-- Written in Python 3.9.
-- Uses boto3 to fetch:
-  - All ACM certificates (issued via ACM).
-  - All imported certificates.
-- Parses NotAfter (expiry date).
-- Compares expiry date with current date + 15 days.
+A Lambda function can use the AWS SDK for Python (boto3) to list certificates in the relevant AWS account and region, then inspect each certificate's domain name, status, and expiry timestamp.
 
-👉 If a certificate is close to expiry, it generates an alert message.
+Remember that ACM certificates are regional resources. The function should run in each region that contains certificates you need to monitor, or the design should explicitly centralize the inventory.
 
-**Sample Python Code Snippet**:
+### 2. Calculate days remaining
 
-\`\`\`python
-import boto3
-import datetime
-import os
+For each certificate, calculate the number of days between the current UTC time and its expiry timestamp. Compare that value with a configurable warning threshold, such as 30, 15, or 7 days.
 
-acm_client = boto3.client('acm')
-sns_client = boto3.client('sns')
+The threshold should be configurable rather than hard-coded so that teams can adapt it to renewal lead times and change-management processes.
 
-def lambda_handler(event, context):
-    certificates = acm_client.list_certificates(CertificateStatuses=['ISSUED'])
-    for cert in certificates['CertificateSummaryList']:
-        details = acm_client.describe_certificate(CertificateArn=cert['CertificateArn'])
-        expiry = details['Certificate']['NotAfter']
-        days_left = (expiry - datetime.datetime.utcnow()).days
-        
-        if days_left <= 15:
-            message = f"SSL Certificate for {cert['DomainName']} expires in {days_left} days."
-            sns_client.publish(
-                TopicArn=os.environ['SNS_TOPIC_ARN'],
-                Subject="SSL Certificate Expiry Alert",
-                Message=message
-            )
-\`\`\`
+### 3. Publish an alert
 
-### 2. EventBridge Scheduler
+When a certificate reaches the warning threshold, publish a notification to an Amazon SNS topic. The message should include:
 
-- Configured to trigger Lambda daily.
-- Ensures certificates are checked automatically without human intervention.
+- Domain name.
+- Certificate ARN or identifier.
+- AWS account and region.
+- Expiry date and days remaining.
+- The team or service responsible for renewal.
 
-### 3. SNS Notifications
+SNS can fan out notifications to subscribed email endpoints or other supported targets. Keep ownership and escalation rules clear so alerts do not become unowned noise.
 
-- Configured an SNS Topic for alerts.
-- Subscribed:
-  - Ops email group.
-  - Admin phone numbers (SMS alerts).
-- Alerts are sent 15 days before expiry.
+### 4. Schedule the check
 
-**Example Alert**:
+Amazon EventBridge can invoke the Lambda function on a daily schedule. A daily check is a simple starting point; the interval should match the operational requirements.
 
-⚠️ SSL Expiry Alert  
-Certificate: api.company.com  
-Expires in: 12 days  
-Action Required: Renew immediately via ACM/Import.
+### 5. Monitor the monitor
 
-### 4. Centralized Monitoring Dashboard
-
-- Lambda logs sent to CloudWatch.
-- Added CloudWatch Alarms for Lambda failures.
-- Dashboard shows:
-  - Certificates nearing expiry.
-  - Lambda execution logs.
-  - SNS notification delivery status.
+Send Lambda logs to CloudWatch Logs and create alarms for repeated function errors or missed executions. A monitoring system that fails silently can create the same risk it was designed to prevent.
 
 ## Results
 
-After implementation, the impact was clear:
+The intended outcome is earlier visibility into upcoming certificate expirations, a repeatable review process, and fewer surprises during production operations.
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Certificate Tracking | Manual spreadsheets | Fully automated with Lambda |
-| Expired Certificates | Multiple staging certs expired unnoticed | Zero expired certs |
-| Alerting | None | Email + SMS alerts, 15 days in advance |
-| Coverage | ACM-only | ACM + Imported certs |
-| Ops Effort | 3–4 hrs/month | Near zero |
+Before calling a system successful, verify that it covers the required accounts and regions, handles pagination and API errors, avoids duplicate alert noise, and has an assigned renewal owner. Do not treat an alert being sent as proof that a certificate was renewed.
 
 ## Lessons Learned
 
-- Never rely on manual SSL checks → Automation eliminates human error.
-- Always monitor both ACM & imported certs → Many teams forget imported ones.
-- Multi-channel alerts matter → Email alone isn’t enough, SMS ensures visibility.
-- Serverless is ideal for monitoring → No servers to maintain, costs are negligible.
-- Add resilience → CloudWatch alarms for Lambda failure ensure no silent monitoring gaps.
+- Inventory certificates across all relevant accounts and regions.
+- Include imported certificates where they are part of the environment.
+- Make warning thresholds configurable.
+- Include enough context in alerts for an engineer to take action.
+- Monitor Lambda failures and notification delivery.
+- Keep certificate renewal as a separate, controlled action unless automated renewal is explicitly supported.
 
 ## Tools & Services Used
 
-- AWS Lambda (Python 3.9, boto3).
-- Amazon SNS (Email + SMS alerts).
-- Amazon EventBridge (Daily trigger).
-- AWS CloudWatch (Logs & monitoring).
-- AWS ACM (SSL certs).
-- Imported Certificates (e.g., GoDaddy, DigiCert).
+- **AWS Lambda:** scheduled certificate inspection.
+- **Amazon EventBridge:** recurring invocation.
+- **Amazon SNS:** notification fan-out.
+- **AWS Certificate Manager:** certificate inventory and metadata.
+- **Amazon CloudWatch:** logs, metrics, and function-failure alarms.
 
 ## Architecture Diagram
 
-\`\`\`mermaid
-graph TD
-    A[EventBridge Scheduler] --> B[AWS Lambda Function]
-    B -->|Check Expiry Dates| C[ACM Certificates + Imported Certs]
-    B --> D[SNS Notifications]
-    D --> E[Email Alerts]
-    D --> F[SMS Alerts]
-    B --> G[CloudWatch Logs + Alarms]
-\`\`\`
+The workflow is straightforward: EventBridge invokes Lambda, Lambda checks certificate metadata, and expiring certificates trigger an SNS notification. CloudWatch provides operational visibility into the monitoring function.
   `,
 };
 
