@@ -50,7 +50,7 @@ export function BlogSection() {
   ];
 
   return (
-    <section id="blog" className="py-20 bg-gray-50">
+    <section id="blog" className="py-20 bg-[#f1eee5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -59,9 +59,9 @@ export function BlogSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Latest Blog Posts</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#142629] mb-4">Latest Blog Posts</h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-[#0f766e] to-[#f4a261] mx-auto mb-4"></div>
+          <p className="text-lg text-[#61736f] max-w-3xl mx-auto">
             Insights, tutorials, and lessons learned from real-world cloud infrastructure projects and DevOps implementations.
           </p>
         </motion.div>
@@ -75,14 +75,14 @@ export function BlogSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -5 }}
-              className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+              className="bg-[#fffef9] rounded-2xl border border-[#e6e0d3] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
             >
               <div className="p-8">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">
+                  <span className="px-3 py-1 bg-[#e2f2ed] text-[#0f766e] text-xs font-medium rounded-full">
                     {post.category}
                   </span>
-                  <div className="flex items-center text-gray-500 text-sm">
+                  <div className="flex items-center text-[#71817d] text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
                     {new Date(post.date).toLocaleDateString('en-US', { 
                       year: 'numeric', 
@@ -90,17 +90,17 @@ export function BlogSection() {
                       day: 'numeric' 
                     })}
                   </div>
-                  <div className="flex items-center text-gray-500 text-sm">
+                  <div className="flex items-center text-[#71817d] text-sm">
                     <Clock className="w-4 h-4 mr-1" />
                     {post.readTime}
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-900 mb-4 line-clamp-2 hover:text-blue-600 transition-colors">
+                <h3 className="text-xl font-bold text-[#142629] mb-4 line-clamp-2 hover:text-[#0f766e] transition-colors">
                   {post.title}
                 </h3>
 
-                <p className="text-gray-600 mb-6 leading-relaxed line-clamp-3">
+                <p className="text-[#61736f] mb-6 leading-relaxed line-clamp-3">
                   {post.excerpt}
                 </p>
 
@@ -108,7 +108,7 @@ export function BlogSection() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md flex items-center"
+                      className="px-2 py-1 bg-[#f1eee5] text-[#536865] text-xs rounded-md flex items-center"
                     >
                       <Tag className="w-3 h-3 mr-1" />
                       {tag}
@@ -117,15 +117,15 @@ export function BlogSection() {
                 </div>
 
                 <Button 
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white group"
+                  className="w-full bg-[#0f766e] hover:bg-[#15998c] text-white group"
                   onClick={() => window.open(`/blog/${post.slug}`, '_blank')}
                 >
                   Read Full Article
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
-                <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-                  <p className="text-xs text-gray-600">
+                <div className="mt-4 p-3 bg-[#f5f2e9] rounded-lg">
+                  <p className="text-xs text-[#61736f]">
                     <strong>Keywords:</strong> {post.keywords}
                   </p>
                 </div>
