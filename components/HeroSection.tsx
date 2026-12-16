@@ -13,21 +13,21 @@ export function HeroSection() {
   };
 
   const floatingIcons = [
-    { Icon: Cloud, className: 'left-8 top-24 text-blue-300', delay: 0 },
+    { Icon: Cloud, className: 'left-8 top-24 text-teal-200', delay: 0 },
     { Icon: Server, className: 'right-10 top-36 text-emerald-300', delay: 0.4 },
     { Icon: Zap, className: 'left-16 bottom-28 text-amber-300', delay: 0.8 },
     { Icon: GitBranch, className: 'right-20 bottom-32 text-violet-300', delay: 1.2 },
     { Icon: Box, className: 'left-1/4 top-1/3 text-sky-300', delay: 1.6 },
-    { Icon: Anchor, className: 'right-1/4 top-2/3 text-teal-300', delay: 2 },
+    { Icon: Anchor, className: 'right-1/4 top-2/3 text-[#f4a261]', delay: 2 },
     { Icon: HardDrive, className: 'right-1/3 bottom-20 text-indigo-300', delay: 2.4 },
   ];
 
   return (
-    <section id="home" className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-slate-950 px-4 pb-24 pt-28 text-white sm:px-6 lg:px-8">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-950 via-slate-950 to-slate-950" />
+    <section id="home" className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-[#102426] px-4 pb-24 pt-28 text-white sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#174e4a] via-[#102426] to-[#102426]" />
       <div className="absolute inset-0 -z-10 opacity-20" style={{ backgroundImage: 'linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
-      <div className="absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+      <div className="absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl" />
+      <div className="absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full bg-[#f4a261]/10 blur-3xl" />
 
       {floatingIcons.map(({ Icon, className, delay }) => (
         <motion.div key={className} className={`absolute hidden opacity-30 lg:block ${className}`} animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity, delay, ease: 'easeInOut' }}>
@@ -37,28 +37,28 @@ export function HeroSection() {
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_.7fr]">
         <div className="text-center lg:text-left">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-teal-300/10 px-4 py-2 text-sm text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-teal-300" />
             Cloud & DevOps Engineer · Pune, India
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .08 }} className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
-            Prasad <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-200 bg-clip-text text-transparent">Narkhede</span>
+            Prasad <span className="bg-gradient-to-r from-[#8de5d7] via-[#f4a261] to-[#fff1d8] bg-clip-text text-transparent">Narkhede</span>
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .16 }} className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .16 }} className="mt-6 max-w-2xl text-lg leading-8 text-[#d5e1dc] sm:text-xl">
             I build and operate <span className="font-semibold text-white">AWS infrastructure and DevOps platforms</span> — from cloud migration and CI/CD automation to containerized workloads, Infrastructure as Code, monitoring, and cost optimization.
           </motion.p>
-          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .23 }} className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .23 }} className="mt-4 max-w-2xl text-sm leading-7 text-[#b6c7c1] sm:text-base">
             First and sole Cloud & DevOps Engineer at Tej IT Solutions, establishing the engineering foundation across client and internal applications.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .3 }} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Button onClick={scrollToProjects} size="lg" className="bg-blue-500 px-6 text-white hover:bg-blue-400">
+            <Button onClick={scrollToProjects} size="lg" className="bg-[#0f766e] px-6 text-white hover:bg-[#15998c]">
               Explore projects <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} size="lg" variant="outline" className="border-slate-600 bg-white/5 px-6 text-white hover:bg-white/10 hover:text-white">
+            <Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} size="lg" variant="outline" className="border-[#52706d] bg-white/5 px-6 text-white hover:border-[#8de5d7] hover:bg-white/10 hover:text-white">
               Download resume <Download className="ml-2 h-4 w-4" />
             </Button>
           </motion.div>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-slate-400 lg:justify-start">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-[#b6c7c1] lg:justify-start">
             <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://www.linkedin.com/in/prasad-narkhede-b14688164" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4" /> LinkedIn</a>
             <span className="text-slate-700">/</span>
             <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> GitHub</a>
@@ -68,33 +68,33 @@ export function HeroSection() {
         </div>
 
         <motion.div initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .2 }} className="mx-auto w-full max-w-md">
-          <div className="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 shadow-2xl shadow-blue-950/40 backdrop-blur">
-            <div className="mb-5 flex items-center justify-between border-b border-slate-700 pb-4">
-              <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-400"/></div>
-              <span className="font-mono text-xs text-slate-500">engineering.profile</span>
+          <div className="rounded-2xl border border-[#355456] bg-[#183537]/90 p-5 shadow-2xl shadow-blue-950/40 backdrop-blur">
+            <div className="mb-5 flex items-center justify-between border-b border-[#355456] pb-4">
+              <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-teal-300"/></div>
+              <span className="font-mono text-xs text-[#8aa09d]">engineering.profile</span>
             </div>
             <div className="space-y-4 font-mono text-sm">
-              <p className="text-slate-500">// areas I work across</p>
+              <p className="text-[#8aa09d]">// areas I work across</p>
               {[
                 ['cloud', 'AWS infrastructure', 'text-amber-300'],
-                ['delivery', 'CI/CD & automation', 'text-cyan-300'],
+                ['delivery', 'CI/CD & automation', 'text-[#8de5d7]'],
                 ['containers', 'Docker & Kubernetes', 'text-sky-300'],
                 ['iac', 'Terraform & Ansible', 'text-violet-300'],
                 ['observability', 'Prometheus & Grafana', 'text-emerald-300'],
               ].map(([key, value, color]) => (
-                <div key={key} className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-3">
-                  <span className={color}>›</span><span className="text-slate-500">{key.padEnd(13, ' ')}</span><span className="text-slate-200">{value}</span>
+                <div key={key} className="flex items-center gap-3 rounded-lg border border-[#355456] bg-[#102426]/70 px-3 py-3">
+                  <span className={color}>›</span><span className="text-[#8aa09d]">{key.padEnd(13, ' ')}</span><span className="text-[#f5f2e9]">{value}</span>
                 </div>
               ))}
-              <div className="border-t border-slate-700 pt-4 text-xs leading-6 text-slate-400">
+              <div className="border-t border-[#355456] pt-4 text-xs leading-6 text-[#b6c7c1]">
                 <span className="text-emerald-300">status:</span> building, automating, improving
               </div>
             </div>
           </div>
         </motion.div>
       </div>
-      <div className="absolute bottom-6 left-0 right-0 hidden justify-center gap-3 px-4 text-xs text-slate-500 md:flex">
-        {['Cloud infrastructure', 'Automation', 'CI/CD', 'Infrastructure as Code', 'Observability'].map((item) => <span key={item} className="rounded-full border border-slate-800 bg-slate-900/50 px-3 py-1.5">{item}</span>)}
+      <div className="absolute bottom-6 left-0 right-0 hidden justify-center gap-3 px-4 text-xs text-[#8aa09d] md:flex">
+        {['Cloud infrastructure', 'Automation', 'CI/CD', 'Infrastructure as Code', 'Observability'].map((item) => <span key={item} className="rounded-full border border-[#355456] bg-slate-900/50 px-3 py-1.5">{item}</span>)}
       </div>
     </section>
   );
