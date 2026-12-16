@@ -42,7 +42,7 @@ export function Navbar() {
             {navItems.map(item => <button key={item.href} onClick={() => scrollToSection(item.href)} className={`text-sm font-medium transition-colors ${isScrolled ? 'text-[#536865] hover:text-[#0f766e]' : 'text-[#d5e1dc] hover:text-[#8de5d7]'}`}>{item.label}</button>)}
           </div>
           <div className="hidden items-center gap-3 md:flex">
-            <a href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer" aria-label="GitHub" className={`rounded-lg p-2 ${isScrolled ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-300 hover:bg-white/10'}`}><Github className="h-5 w-5"/></a>
+            <a href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer" aria-label="GitHub" className={`rounded-lg p-2 ${isScrolled ? 'text-[#536865] hover:bg-[#e9e5da]' : 'text-[#d5e1dc] hover:bg-white/10'}`}><Github className="h-5 w-5"/></a>
             <Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} size="sm" className="bg-[#0f766e] text-white hover:bg-[#15998c]"><Download className="mr-2 h-4 w-4"/>Resume</Button>
           </div>
           <Button variant="ghost" size="sm" onClick={() => setIsMobileMenuOpen(value => !value)} className={`md:hidden ${isScrolled ? 'text-[#142629]' : 'text-white hover:bg-white/10 hover:text-white'}`} aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}>
