@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Cloud, Server, Zap, GitBranch, Box, Anchor, HardDrive, Linkedin, Github } from 'lucide-react';
+import { ArrowRight, Download, Linkedin, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
@@ -12,15 +12,7 @@ export function HeroSection() {
     document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const floatingIcons = [
-    { Icon: Cloud, className: 'left-8 top-24 text-teal-200', delay: 0 },
-    { Icon: Server, className: 'right-10 top-36 text-[#8de5d7]', delay: 0.4 },
-    { Icon: Zap, className: 'left-16 bottom-28 text-amber-300', delay: 0.8 },
-    { Icon: GitBranch, className: 'right-20 bottom-32 text-violet-300', delay: 1.2 },
-    { Icon: Box, className: 'left-1/4 top-1/3 text-sky-300', delay: 1.6 },
-    { Icon: Anchor, className: 'right-1/4 top-2/3 text-[#f4a261]', delay: 2 },
-    { Icon: HardDrive, className: 'right-1/3 bottom-20 text-indigo-300', delay: 2.4 },
-  ];
+
 
   return (
     <section id="home" className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-[#102426] px-4 pb-24 pt-28 text-white sm:px-6 lg:px-8">
@@ -29,13 +21,25 @@ export function HeroSection() {
       <div className="absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl" />
       <div className="absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full bg-[#f4a261]/10 blur-3xl" />
 
-      {floatingIcons.map(({ Icon, className, delay }) => (
-        <motion.div key={className} className={`absolute hidden opacity-30 lg:block ${className}`} animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity, delay, ease: 'easeInOut' }}>
-          <Icon className="h-9 w-9" />
+      <div className="hero-3d-scene" aria-hidden="true">
+        <div className="hero-3d-glow" />
+        <motion.div className="hero-3d-orb" animate={{ y: [0, -16, 0], rotate: [0, 8, 0] }} transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}>
+          <span className="hero-3d-orb-shine" />
         </motion.div>
-      ))}
+        <motion.div className="hero-3d-ring hero-3d-ring-one" animate={{ rotateZ: 360 }} transition={{ duration: 34, repeat: Infinity, ease: 'linear' }} />
+        <motion.div className="hero-3d-ring hero-3d-ring-two" animate={{ rotateZ: -360 }} transition={{ duration: 48, repeat: Infinity, ease: 'linear' }} />
+        <motion.div className="hero-3d-cube hero-3d-cube-one" animate={{ rotateX: [0, 360], rotateY: [0, 180], y: [0, -12, 0] }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}>
+          <i className="cube-face cube-front" /><i className="cube-face cube-back" /><i className="cube-face cube-right" /><i className="cube-face cube-left" /><i className="cube-face cube-top" /><i className="cube-face cube-bottom" />
+        </motion.div>
+        <motion.div className="hero-3d-cube hero-3d-cube-two" animate={{ rotateX: [360, 0], rotateY: [0, 360], y: [0, 10, 0] }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}>
+          <i className="cube-face cube-front" /><i className="cube-face cube-back" /><i className="cube-face cube-right" /><i className="cube-face cube-left" /><i className="cube-face cube-top" /><i className="cube-face cube-bottom" />
+        </motion.div>
+        <span className="hero-3d-node hero-3d-node-one" />
+        <span className="hero-3d-node hero-3d-node-two" />
+        <span className="hero-3d-node hero-3d-node-three" />
+      </div>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_.7fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_.7fr]">
         <div className="text-center lg:text-left">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-sm text-[#8de5d7]">
             <span className="h-2 w-2 rounded-full bg-teal-300" />
