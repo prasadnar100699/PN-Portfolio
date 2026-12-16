@@ -11,10 +11,10 @@ import MarkdownRenderer from '@/components/MarkdownRenderer';
 
 const sections = [
   { id: 'introduction', title: 'Introduction', icon: <Cloud className="w-5 h-5" /> },
-  { id: 'problem', title: 'The Problem', icon: <AlertTriangle className="w-5 h-5" /> },
-  { id: 'solution', title: 'The Solution', icon: <Zap className="w-5 h-5" /> },
+  { id: 'the-problem', title: 'The Problem', icon: <AlertTriangle className="w-5 h-5" /> },
+  { id: 'the-solution', title: 'The Solution', icon: <Zap className="w-5 h-5" /> },
   { id: 'results', title: 'Results', icon: <Server className="w-5 h-5" /> },
-  { id: 'lessons', title: 'Lessons Learned', icon: <Zap className="w-5 h-5" /> },
+  { id: 'lessons-learned', title: 'Lessons Learned', icon: <Zap className="w-5 h-5" /> },
 ];
 
 const post = {
