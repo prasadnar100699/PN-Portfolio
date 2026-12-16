@@ -12,13 +12,13 @@ export function ExperienceSection() {
     location: 'Pune, India',
     type: 'Full-time · First & Sole Cloud Engineer',
     achievements: [
-      'Led migration of client and internal workloads from a third-party Azure hosting provider to company-managed AWS, beginning with lift-and-shift deployments and then improving architectures based on application requirements.',
-      'Established Git-based source control from scratch with GitHub and self-hosted GitLab on on-premises infrastructure; managed repositories, runners, access control, and backups.',
-      'Designed AWS deployment approaches and automated build/release workflows using Docker, Docker Compose, Jenkins, GitLab CI/CD, and GitHub Actions across HRMS, ERP, and Sales applications.',
-      'Adopted Kubernetes for container orchestration and Terraform/Ansible for repeatable infrastructure provisioning and configuration management.',
-      'Implemented Prometheus and Grafana monitoring and optimized AWS spend through right-sizing, Reserved Instances, Windows-to-Linux migration, and AWS Activate / Founders credits.',
+      'Led a phased migration of client and internal workloads from a third-party Azure hosting provider to company-managed AWS. Recreated existing environments first, validated application behaviour, and then modernized selected workloads based on their requirements.',
+      'Introduced Git-based source control where none existed, using GitHub and an on-premises self-hosted GitLab. Administered repositories, GitLab Runners, permissions, access controls, and backups.',
+      'Built and maintained application delivery workflows with Jenkins, GitLab CI/CD, and GitHub Actions. Replaced manual release steps with repeatable pipelines and containerized applicable workloads using Docker and Docker Compose.',
+      'Used Terraform for infrastructure provisioning and Ansible for server configuration. Adopted Kubernetes for selected multi-service workloads where independent deployment and orchestration justified the operational overhead.',
+      'Set up Prometheus and Grafana for infrastructure and application visibility. Improved AWS cost efficiency through EC2 right-sizing based on observed utilization, Reserved Instances for stable workloads, suitable Windows-to-Linux migrations, and AWS Activate / Founders credits.',
     ],
-    keywords: 'AWS · Cloud Migration · GitLab · CI/CD · Docker · Kubernetes · Terraform · Ansible · Prometheus · Grafana · Cost Optimization',
+    keywords: 'AWS · Azure-to-AWS Migration · GitHub · Self-hosted GitLab · Jenkins · GitLab CI/CD · GitHub Actions · Docker · Kubernetes · Terraform · Ansible · Prometheus · Grafana',
   };
 
   return (
