@@ -18,124 +18,85 @@ const sections = [
 ];
 
 const post = {
-  title: 'Fixing AWS EFS Latency – Why ElastiCache & S3 are Better for Sessions & Uploads',
-  date: '2024-01-15', // Kept in object but not rendered
-  readTime: '8–10 min', // Kept in object but not rendered
-  tags: ['EFS Performance', 'AWS ElastiCache', 'Cloud Optimization'],
+  title: 'Choosing the Right Storage Pattern: EFS, Redis, and S3',
+  tags: ['Amazon EFS', 'Amazon S3', 'Redis', 'AWS Architecture'],
   category: 'Cloud Architecture',
   content: `
-# Fixing AWS EFS Latency – Why ElastiCache & S3 are Better for Sessions & Uploads
+# Choosing the Right Storage Pattern: EFS, Redis, and S3
 
 ## Introduction
 
-Amazon EFS (Elastic File System) is one of the most popular AWS services when it comes to sharing application code and configurations across multiple EC2 instances or Auto Scaling Groups. It's simple, scalable, and integrates natively with Linux workloads.
+Shared storage, application sessions, cache data, and user uploads are different problems. They may all look like files or data to an application, but they have different access patterns and operational requirements.
 
-However, during my work as a Cloud & DevOps Engineer, I discovered that not all workloads are suitable for EFS. While it works great for shared read-heavy workloads like application code or static configs, performance can degrade significantly when used for:
-
-- PHP/Python session storage
-- Cache directories
-- Frequent user uploads (images, PDFs, media files)
-
-In this blog, I’ll share the problem I faced with EFS latency, the solutions I implemented using Redis and S3, and the impact on application performance.
+Choosing one storage service for every purpose can create unnecessary latency, contention, and cost. A better approach is to select the service based on how the application reads and writes the data.
 
 ## The Problem
 
-### 1. High Latency for Sessions
+### Shared files are not the same as session state
 
-Our PHP applications were configured to store user sessions in EFS for consistency across multiple nodes in an Auto Scaling Group (ASG).
+Amazon EFS provides a shared file system that can be mounted by multiple compute instances. It is useful when several application servers need access to the same files.
 
-- Every login, logout, or API call required frequent read/writes to session files.
-- EFS introduces network-level latency (typically 10–20 ms per operation).
-- Compared to local disk (~1 ms), this slowed down overall response time.
+Session data, however, is frequently read and updated by application requests. A network file-system round trip for every session operation may not be the best fit for a high-frequency access pattern.
 
-**Result**: Applications became noticeably slower during peak usage when hundreds of users were writing sessions simultaneously.
+### Object uploads have a different lifecycle
 
-### 2. Cache Misuse
+Images, documents, and other user-generated files are objects. They often need durable storage, controlled access, lifecycle policies, and the ability to be delivered independently from the application server.
 
-Some applications were configured to use EFS for caching temporary files.
+### Temporary cache data should be disposable
 
-- PHP cache/ directories and framework temp files were written to EFS.
-- High-frequency small I/O operations created an I/O bottleneck.
-- EFS burst credits drained faster, reducing throughput even further.
-
-**Result**: Applications suffered sudden latency spikes, especially when caches were frequently cleared and rebuilt.
-
-### 3. User Uploads on EFS
-
-All user-generated uploads (images, PDFs, videos) were initially stored directly in EFS.
-
-- Uploads created continuous write traffic.
-- Multiple users uploading files at the same time caused performance degradation.
-- Latency increased for other apps sharing the same EFS mount.
-
-**Result**: Not only did uploads slow down, but session management and app responses also suffered because they were competing for the same EFS performance pool.
+Cache entries are usually short-lived and can be recreated. Placing high-churn cache files on shared storage can add I/O that the application does not need to persist.
 
 ## The Solution
 
-After analyzing CloudWatch metrics (EFS BurstCreditBalance, EC2 I/O Wait), I implemented a layered storage strategy.
+### 1. Use EFS for shared file-system requirements
 
-### 1. Sessions → Redis (Amazon ElastiCache)
+EFS is a fit when multiple Linux instances need a common directory tree, shared application assets, or files that must be accessed through normal file-system operations.
 
-Instead of storing sessions on EFS, I migrated them to Amazon ElastiCache for Redis.
+Before choosing it, review throughput mode, performance mode, access patterns, file sizes, concurrency, and the impact of network I/O on the application.
 
-Updated PHP configuration:
+### 2. Consider Redis for session and cache workloads
 
-\`\`\`ini
-session.save_handler = redis
-session.save_path = "tcp://redis-endpoint:6379"
-\`\`\`
+A managed Redis-compatible cache such as Amazon ElastiCache can be a better fit for frequently accessed session state and cache entries.
 
-- Redis is in-memory → sub-millisecond access times.
-- Highly scalable and fault-tolerant with replication & automatic failover.
+The application must be configured to use the cache, and the design should define key expiration, eviction behaviour, authentication, network access, and what happens when the cache is unavailable.
 
-**Impact**: Session response time dropped from 20–30 ms (EFS) to <1 ms (Redis).
+### 3. Use S3 for object storage
 
-### 2. Uploads → Amazon S3
+Amazon S3 is designed for object storage such as uploaded documents, images, backups, and generated exports.
 
-All file uploads and media storage were shifted from EFS to Amazon S3.
+A typical application flow is:
 
-- Applications now upload directly to an S3 bucket (mattermost-upload-tejgroup).
-- S3 provides virtually unlimited storage with 11 9’s durability.
-- Implemented Lifecycle Policies:
-  - Keep files in Standard storage for 30 days.
-  - Move to Glacier Deep Archive for cost efficiency after 30 days.
+1. The application authenticates the user and authorizes the upload.
+2. The application generates a short-lived pre-signed URL or accepts the file through a controlled upload endpoint.
+3. The client uploads the object to a private S3 bucket.
+4. The application stores the object key and metadata in its database.
+5. Downloads are served through an authorized application flow or a CDN where appropriate.
 
-**Impact**: Uploads no longer slowed down the apps. Users experienced faster media handling while costs reduced over time.
+Use Block Public Access, least-privilege IAM, encryption, lifecycle policies, and versioning where the data-retention requirements justify them.
 
-### 3. Restricting EFS Usage
+### 4. Keep the boundaries clear
 
-EFS was limited to only application code and configuration files, mounted at /var/apps.
+A useful starting point is:
 
-- ASG nodes mount /apps/web.
-- Fixed EC2 (Docker host) mounts /apps/docker.
-- No session files, no uploads, no cache directories.
+- **EFS:** shared file-system access.
+- **Redis / ElastiCache:** frequently accessed session state and disposable cache data.
+- **S3:** durable object storage for uploads and generated files.
 
-**Impact**: EFS burst credits remained stable, and throughput became predictable.
+This is a design pattern, not a rule that every application must use all three services. The simplest suitable design is usually the best one.
 
 ## Results
 
-After implementing Redis and S3 alongside EFS:
+The expected benefits of matching storage to access patterns are clearer performance characteristics, less unnecessary shared-file I/O, independent object lifecycle management, and easier cost control.
 
-| Metric | Before (EFS for all) | After (Redis + S3 + EFS split) |
-|--------|----------------------|-------------------------------|
-| Session Latency | 20–30 ms | < 1 ms |
-| Upload Latency | 2–5 sec (large files) | < 1 sec (parallelized) |
-| App Response Time | ~300 ms | ~120 ms |
-| EFS Burst Credits | Frequently drained | Stable, >90% maintained |
-
-**Key Benefits**:
-
-- 🚀 2.5x faster response times for session-heavy apps.
-- 📉 No more random latency spikes caused by uploads.
-- 💰 Lower costs with S3 lifecycle rules + Redis reserved nodes.
-- 🔒 Separation of concerns: EFS (code/configs), Redis (sessions), S3 (uploads).
+Actual latency and cost improvements should be measured in the target workload. They depend on file sizes, request rates, network layout, cache hit ratio, EFS throughput configuration, and application behaviour.
 
 ## Lessons Learned
 
-- EFS is not a universal storage solution → it’s great for code/configs but poor for sessions and high I/O workloads.
-- Choose the right storage service for the right use case → Redis for sessions, S3 for uploads, EFS for shared code.
-- CloudWatch monitoring is critical → observing BurstCreditBalance and I/O latency helped identify the root cause.
-- Small architecture changes = big impact → a simple storage strategy change cut latency by 60%.
+- Choose storage based on the access pattern, not just the data type.
+- Avoid using a shared file system as a universal cache.
+- Keep object storage private and grant access through narrowly scoped permissions.
+- Define cache expiry and failure behaviour before moving sessions.
+- Measure application latency and storage metrics before and after a change.
   `,
 };
 
