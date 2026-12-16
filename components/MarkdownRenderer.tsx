@@ -7,6 +7,15 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/cjs/styles/prism';
 import MermaidChart from '@/components/MermaidChart';
 
+const headingId = (children: React.ReactNode) =>
+  React.Children.toArray(children)
+    .map((child) => (typeof child === 'string' || typeof child === 'number' ? String(child) : ''))
+    .join('')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
 export default function MarkdownRenderer({ content }: { content: string }) {
   return (
     <ReactMarkdown
@@ -48,9 +57,9 @@ export default function MarkdownRenderer({ content }: { content: string }) {
         tbody: ({ children }) => <tbody className="bg-white divide-y divide-gray-200">{children}</tbody>,
         tr: ({ children }) => <tr>{children}</tr>,
         td: ({ children }) => <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{children}</td>,
-        h1: ({ children }) => <h1 className="text-3xl font-bold mt-8 mb-4">{children}</h1>,
-        h2: ({ children }) => <h2 className="text-2xl font-semibold mt-6 mb-3">{children}</h2>,
-        h3: ({ children }) => <h3 className="text-xl font-semibold mt-4 mb-2">{children}</h3>,
+        h1: ({ children }) => <h1 id={headingId(children)} className="text-3xl font-bold mt-8 mb-4">{children}</h1>,
+        h2: ({ children }) => <h2 id={headingId(children)} className="text-2xl font-semibold mt-6 mb-3">{children}</h2>,
+        h3: ({ children }) => <h3 id={headingId(children)} className="text-xl font-semibold mt-4 mb-2">{children}</h3>,
         p: ({ children }) => <p className="text-gray-700 mb-4">{children}</p>,
         ul: ({ children }) => <ul className="list-disc pl-6 mb-4">{children}</ul>,
         ol: ({ children }) => <ol className="list-decimal pl-6 mb-4">{children}</ol>,
