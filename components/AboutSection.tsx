@@ -2,166 +2,60 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Cloud, 
-  Server, 
-  Shield, 
-  Code, 
-  Monitor, 
-  GitBranch,
-  Database,
-  Settings,
-  Lock,
-  Zap
-} from 'lucide-react';
+import { Cloud, Server, Shield, Code, GitBranch, Database, Workflow } from 'lucide-react';
+
+const skillGroups = [
+  { category: 'AWS Cloud', icon: Cloud, items: ['EC2, VPC, IAM', 'S3, RDS, EFS', 'ALB, Route 53, CloudFront', 'CloudWatch, Lambda', 'AWS Organizations'] },
+  { category: 'Containers & Orchestration', icon: Server, items: ['Docker & Docker Compose', 'Multi-stage Docker builds', 'Kubernetes workloads', 'Deployments, Services, Ingress', 'ConfigMaps & Secrets'] },
+  { category: 'CI/CD & GitOps', icon: Workflow, items: ['Jenkins', 'GitLab CI/CD', 'GitHub Actions', 'Git, GitHub & GitLab administration', 'ArgoCD & Helm'] },
+  { category: 'Infrastructure Automation', icon: GitBranch, items: ['Terraform & modules', 'Ansible', 'Infrastructure provisioning', 'Configuration automation', 'Bash & Python scripting'] },
+  { category: 'Monitoring & Security', icon: Shield, items: ['Prometheus & Grafana', 'Amazon CloudWatch', 'IAM & Security Groups', 'Linux server hardening', 'Operational troubleshooting'] },
+  { category: 'Systems & Data', icon: Database, items: ['Ubuntu & Amazon Linux', 'Windows Server', 'Nginx & Apache', 'MySQL, PostgreSQL', 'MongoDB & RabbitMQ'] },
+];
 
 export function AboutSection() {
-  const skills = [
-    {
-      category: 'Cloud Platforms',
-      icon: Cloud,
-      items: ['AWS (EC2, S3, RDS, EFS, ElastiCache)', 'Route 53', 'Lambda', 'ACM', 'CloudWatch'],
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50'
-    },
-    {
-      category: 'DevOps & IaC',
-      icon: GitBranch,
-      items: ['Terraform', 'Ansible', 'Docker', 'GitHub Actions', 'GitLab CI/CD', 'Jenkins'],
-      color: 'text-green-600',
-      bgColor: 'bg-green-50'
-    },
-    {
-      category: 'Containers & Orchestration',
-      icon: Server,
-      items: ['Docker Compose', 'Kubernetes (EKS basics)', 'Container Registry'],
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50'
-    },
-    {
-      category: 'Monitoring & Security',
-      icon: Shield,
-      items: ['CloudWatch', 'WAF', 'IAM', 'Fail2Ban', 'Nginx Hardening'],
-      color: 'text-red-600',
-      bgColor: 'bg-red-50'
-    },
-    {
-      category: 'Programming/Scripting',
-      icon: Code,
-      items: ['Python', 'Bash', 'PHP basics', 'Automation Scripts'],
-      color: 'text-yellow-600',
-      bgColor: 'bg-yellow-50'
-    },
-    {
-      category: 'Infrastructure',
-      icon: Database,
-      items: ['Auto Scaling', 'Load Balancers', 'VPC Design', 'Cost Optimization'],
-      color: 'text-indigo-600',
-      bgColor: 'bg-indigo-50'
-    }
-  ];
-
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About Me</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto"></div>
+    <section id="about" className="bg-white py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="mb-12 text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[.22em] text-blue-600">Profile & capabilities</p>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">About Me</h2>
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-blue-600" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">My Journey</h3>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                I started as a fresher and grew into the <strong className="text-blue-600">first Cloud & DevOps Engineer</strong> at 
-                Tej IT Solutions. With no seniors to guide me, I designed AWS infrastructures, automated deployments, 
-                and optimized costs from scratch.
-              </p>
-              <p>
-                Through hands-on experience with <strong>30+ production applications</strong>, I've mastered the art of 
-                building scalable, secure, and cost-effective cloud solutions that drive business growth.
-              </p>
+        <div className="mb-14 grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
+          <motion.div initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-9">
+            <h3 className="text-xl font-bold text-slate-900">From cloud migration to platform engineering</h3>
+            <div className="mt-5 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">
+              <p>I am a Cloud & DevOps Engineer at Tej IT Solutions, where I took ownership of establishing the organization’s cloud and DevOps foundation as its first and sole cloud engineer.</p>
+              <p>My work has included moving workloads from a third-party Azure hosting provider to company-managed AWS, introducing source control and self-hosted GitLab, and standardizing application delivery with containers and CI/CD automation.</p>
+              <p>I work across business applications including HRMS, Payroll, Enterprise ERP, Pharmaceutical ERP, and Sales Management platforms. I enjoy solving practical infrastructure problems through automation, clear architecture, operational visibility, and sensible cost decisions.</p>
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="bg-gradient-to-br from-blue-50 to-orange-50 p-8 rounded-2xl"
-          >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">DevOps Philosophy</h3>
-            <div className="space-y-3">
-              {[
-                'Automate everything',
-                'Design for reliability', 
-                'Optimize costs',
-                'Monitor continuously',
-                'Secure by default'
-              ].map((principle, index) => (
-                <motion.div
-                  key={principle}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex items-center space-x-3"
-                >
-                  <div className="w-3 h-3 bg-gradient-to-r from-blue-600 to-orange-500 rounded-full"></div>
-                  <span className="text-gray-700 font-medium">{principle}</span>
-                </motion.div>
+          <motion.div initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="rounded-2xl bg-slate-950 p-7 text-white sm:p-9">
+            <p className="text-sm font-semibold uppercase tracking-[.18em] text-cyan-300">How I approach engineering</p>
+            <h3 className="mt-3 text-xl font-bold">Build it. Automate it. Operate it.</h3>
+            <div className="mt-6 space-y-4">
+              {['Understand workload and business requirements', 'Keep infrastructure repeatable and version controlled', 'Automate build, release, and recovery workflows', 'Monitor systems and troubleshoot from evidence', 'Balance reliability, security, and operating cost'].map((item, index) => (
+                <div key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-300">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-xs font-bold text-cyan-300">{String(index + 1).padStart(2, '0')}</span>{item}
+                </div>
               ))}
             </div>
           </motion.div>
         </div>
 
-        {/* Skills Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h3 className="text-2xl font-bold text-gray-900 text-center mb-12">Technical Expertise</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }}>
+          <div className="mb-7 flex items-center gap-3"><Code className="h-5 w-5 text-blue-600" /><h3 className="text-xl font-bold text-slate-900">Technical Expertise</h3></div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {skillGroups.map((group, index) => {
+              const Icon = group.icon;
               return (
-                <motion.div
-                  key={skill.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className={`p-6 ${skill.bgColor} rounded-2xl border border-gray-200 hover:shadow-lg transition-all duration-300`}
-                >
-                  <div className="flex items-center mb-4">
-                    <Icon className={`w-6 h-6 ${skill.color} mr-3`} />
-                    <h4 className="text-lg font-semibold text-gray-900">{skill.category}</h4>
-                  </div>
-                  <ul className="space-y-2">
-                    {skill.items.map((item) => (
-                      <li key={item} className="text-gray-700 text-sm flex items-center">
-                        <div className="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></div>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
+                <motion.article key={group.category} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .05 }} whileHover={{ y: -3 }} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                  <div className="mb-4 flex items-center gap-3"><span className="rounded-lg bg-blue-50 p-2 text-blue-700"><Icon className="h-5 w-5" /></span><h4 className="font-semibold text-slate-900">{group.category}</h4></div>
+                  <ul className="space-y-2">{group.items.map(item => <li key={item} className="flex items-start gap-2 text-sm text-slate-600"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"/>{item}</li>)}</ul>
+                </motion.article>
               );
             })}
           </div>

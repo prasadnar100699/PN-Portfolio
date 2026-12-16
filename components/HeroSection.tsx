@@ -1,168 +1,101 @@
 'use client';
+
 import React from 'react';
-import { motion, Variants, Transition } from 'framer-motion';
-import { ArrowRight, Download, Cloud, Server, Zap, GitBranch, Box, Anchor, HardDrive } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Cloud, Server, Zap, GitBranch, Box, Anchor, HardDrive, Linkedin, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+const RESUME_URL = '/resume/PrasadNarkhede_Cloud_Devops_Engineer.pdf';
 
 export function HeroSection() {
   const scrollToProjects = () => {
-    const element = document.querySelector('#projects');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Define transition for floating icons
-  const floatTransition: Transition = {
-    duration: 3,
-    repeat: Infinity,
-    repeatType: 'reverse',
-    ease: 'easeInOut',
-  };
-
-  // Animation variants for floating icons
-  const iconVariants: Variants = {
-    float: {
-      y: [0, -10, 0],
-      transition: floatTransition,
-    },
-  };
+  const floatingIcons = [
+    { Icon: Cloud, className: 'left-8 top-24 text-blue-300', delay: 0 },
+    { Icon: Server, className: 'right-10 top-36 text-emerald-300', delay: 0.4 },
+    { Icon: Zap, className: 'left-16 bottom-28 text-amber-300', delay: 0.8 },
+    { Icon: GitBranch, className: 'right-20 bottom-32 text-violet-300', delay: 1.2 },
+    { Icon: Box, className: 'left-1/4 top-1/3 text-sky-300', delay: 1.6 },
+    { Icon: Anchor, className: 'right-1/4 top-2/3 text-teal-300', delay: 2 },
+    { Icon: HardDrive, className: 'right-1/3 bottom-20 text-indigo-300', delay: 2.4 },
+  ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12 sm:py-16 md:py-20">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Floating Icons - Hidden on smaller screens, adjusted positions */}
-        <motion.div
-          className="hidden sm:block absolute left-4 sm:left-6 md:left-10 top-16 sm:top-20"
-          variants={iconVariants}
-          animate="float"
-        >
-          <Cloud className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-400 opacity-50" />
+    <section id="home" className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-slate-950 px-4 pb-24 pt-28 text-white sm:px-6 lg:px-8">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-950 via-slate-950 to-slate-950" />
+      <div className="absolute inset-0 -z-10 opacity-20" style={{ backgroundImage: 'linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
+      <div className="absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
+      <div className="absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+
+      {floatingIcons.map(({ Icon, className, delay }) => (
+        <motion.div key={className} className={`absolute hidden opacity-30 lg:block ${className}`} animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity, delay, ease: 'easeInOut' }}>
+          <Icon className="h-9 w-9" />
         </motion.div>
-        <motion.div
-          className="hidden sm:block absolute right-4 sm:right-6 md:right-20 top-32 sm:top-40"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 0.5 }}
-        >
-          <Server className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-green-400 opacity-50" />
-        </motion.div>
-        <motion.div
-          className="hidden md:block absolute left-8 md:left-40 bottom-16 md:bottom-20"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 1 }}
-        >
-          <Zap className="w-8 h-8 md:w-12 md:h-12 text-yellow-400 opacity-50" />
-        </motion.div>
-        <motion.div
-          className="hidden md:block absolute right-8 md:right-40 top-48 md:top-60"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 1.5 }}
-        >
-          <GitBranch className="w-8 h-8 md:w-12 md:h-12 text-red-400 opacity-50" />
-        </motion.div>
-        <motion.div
-          className="hidden lg:block absolute left-12 lg:left-60 top-64 lg:top-80"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 2 }}
-        >
-          <Box className="w-8 h-8 lg:w-12 lg:h-12 text-blue-500 opacity-50" />
-        </motion.div>
-        <motion.div
-          className="hidden lg:block absolute right-12 lg:right-60 bottom-32 lg:bottom-40"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 2.5 }}
-        >
-          <Anchor className="w-8 h-8 lg:w-12 lg:h-12 text-teal-400 opacity-50" />
-        </motion.div>
-        <motion.div
-          className="hidden sm:block absolute left-4 sm:left-20 bottom-48 sm:bottom-60"
-          variants={iconVariants}
-          animate="float"
-          transition={{ delay: 3 }}
-        >
-          <HardDrive className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-purple-400 opacity-50" />
-        </motion.div>
-      </div>
-      {/* Central Focus */}
-      <div className="text-center z-10 px-4 sm:px-6 md:px-8 max-w-4xl mx-auto">
-        <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          Prasad Narkhede
-        </motion.h1>
-        <motion.p
-          className="text-lg sm:text-xl md:text-2xl mb-6 font-medium"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          Cloud & DevOps Engineer
-        </motion.p>
-        <motion.p
-          className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          I design, automate, and scale secure{' '}
-          <span className="text-orange-500 font-semibold">AWS cloud architectures</span>. From CI/CD pipelines to infrastructure cost optimization, I build solutions that are{' '}
-          <span className="text-orange-500 font-semibold">reliable, efficient, and production-ready</span>. I enjoy turning manual ops into automated pipelines and improving system observability.
-        </motion.p>
-        <motion.div
-          className="flex justify-center gap-4 flex-wrap"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <Button
-            onClick={scrollToProjects}
-            size="lg"
-            className="bg-orange-500 text-white hover:bg-orange-600 text-base sm:text-lg px-6 sm:px-8"
-          >
-            View Projects <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-          <Button
-            onClick={() => window.open('/resume/Prasad_Narkhede_AWSCloud.pdf', '_blank')}
-            size="lg"
-            variant="outline"
-            className="border-orange-500 text-orange-600 hover:bg-orange-50 text-base sm:text-lg px-6 sm:px-8"
-          >
-            Download Resume <Download className="ml-2 h-5 w-5" />
-          </Button>
-        </motion.div>
-        <motion.p
-          className="text-sm sm:text-base md:text-lg mt-8 max-w-3xl mx-auto leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          AWS Cloud Engineer • DevOps Engineer • Infrastructure as Code • Terraform • Docker • CI/CD pipelines • Kubernetes (EKS) • Cloud Automation • Monitoring & Observability • Cost Optimization • Serverless • Python • Bash • Fresher Cloud Engineer
-        </motion.p>
-      </div>
-      {/* Central Focus Text */}
-      <motion.div
-        className="absolute bottom-8 sm:bottom-10 text-center w-full px-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1 }}
-      >
-        <div className="mt-4 text-xs sm:text-sm md:text-base text-gray-300 flex justify-center gap-2 sm:gap-4 flex-wrap">
-          <span className="px-2 sm:px-3 py-1 bg-white/5 rounded">Cloud Infrastructure</span>
-          <span className="px-2 sm:px-3 py-1 bg-white/5 rounded">Automation</span>
-          <span className="px-2 sm:px-3 py-1 bg-white/5 rounded">CI/CD</span>
-          <span className="px-2 sm:px-3 py-1 bg-white/5 rounded">Infrastructure as Code</span>
-          <span className="px-2 sm:px-3 py-1 bg-white/5 rounded">DevOps</span>
+      ))}
+
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.3fr_.7fr]">
+        <div className="text-center lg:text-left">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Cloud & DevOps Engineer · Pune, India
+          </motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .08 }} className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
+            Prasad <span className="bg-gradient-to-r from-blue-300 via-cyan-300 to-teal-200 bg-clip-text text-transparent">Narkhede</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .16 }} className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            I build and operate <span className="font-semibold text-white">AWS infrastructure and DevOps platforms</span> — from cloud migration and CI/CD automation to containerized workloads, Infrastructure as Code, monitoring, and cost optimization.
+          </motion.p>
+          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .23 }} className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            First and sole Cloud & DevOps Engineer at Tej IT Solutions, establishing the engineering foundation across client and internal applications.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .3 }} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <Button onClick={scrollToProjects} size="lg" className="bg-blue-500 px-6 text-white hover:bg-blue-400">
+              Explore projects <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} size="lg" variant="outline" className="border-slate-600 bg-white/5 px-6 text-white hover:bg-white/10 hover:text-white">
+              Download resume <Download className="ml-2 h-4 w-4" />
+            </Button>
+          </motion.div>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-slate-400 lg:justify-start">
+            <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://www.linkedin.com/in/prasad-narkhede-b14688164" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4" /> LinkedIn</a>
+            <span className="text-slate-700">/</span>
+            <a className="inline-flex items-center gap-2 transition hover:text-white" href="https://github.com/prasadnar100699" target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> GitHub</a>
+            <span className="text-slate-700">/</span>
+            <a className="transition hover:text-white" href="mailto:narkhedeprasad8@gmail.com">narkhedeprasad8@gmail.com</a>
+          </div>
         </div>
-      </motion.div>
+
+        <motion.div initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .2 }} className="mx-auto w-full max-w-md">
+          <div className="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 shadow-2xl shadow-blue-950/40 backdrop-blur">
+            <div className="mb-5 flex items-center justify-between border-b border-slate-700 pb-4">
+              <div className="flex gap-2"><span className="h-2.5 w-2.5 rounded-full bg-rose-400"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-400"/></div>
+              <span className="font-mono text-xs text-slate-500">engineering.profile</span>
+            </div>
+            <div className="space-y-4 font-mono text-sm">
+              <p className="text-slate-500">// areas I work across</p>
+              {[
+                ['cloud', 'AWS infrastructure', 'text-amber-300'],
+                ['delivery', 'CI/CD & automation', 'text-cyan-300'],
+                ['containers', 'Docker & Kubernetes', 'text-sky-300'],
+                ['iac', 'Terraform & Ansible', 'text-violet-300'],
+                ['observability', 'Prometheus & Grafana', 'text-emerald-300'],
+              ].map(([key, value, color]) => (
+                <div key={key} className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-3">
+                  <span className={color}>›</span><span className="text-slate-500">{key.padEnd(13, ' ')}</span><span className="text-slate-200">{value}</span>
+                </div>
+              ))}
+              <div className="border-t border-slate-700 pt-4 text-xs leading-6 text-slate-400">
+                <span className="text-emerald-300">status:</span> building, automating, improving
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+      <div className="absolute bottom-6 left-0 right-0 hidden justify-center gap-3 px-4 text-xs text-slate-500 md:flex">
+        {['Cloud infrastructure', 'Automation', 'CI/CD', 'Infrastructure as Code', 'Observability'].map((item) => <span key={item} className="rounded-full border border-slate-800 bg-slate-900/50 px-3 py-1.5">{item}</span>)}
+      </div>
     </section>
   );
 }

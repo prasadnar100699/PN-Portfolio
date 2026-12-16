@@ -2,133 +2,79 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, TrendingUp, Award, Zap } from 'lucide-react';
+import { Calendar, MapPin, Zap } from 'lucide-react';
 
 export function ExperienceSection() {
-  const experiences = [
-    {
-      company: 'Tej IT Solutions',
-      position: 'Cloud & DevOps Engineer',
-      period: 'Feb 2025 - Present',
-      location: 'Pune, India',
-      type: 'Full-Time Role',
-      achievements: [
-        'Implemented GitLab CE for version control and CI/CD, introducing DevOps culture in an organization with no prior automation',
-        'Migrated from manual releases to automated CI/CD pipelines using GitLab, Jenkins, and Docker, reducing release time by 70%',
-        'Architected AWS infrastructure for client projects using EC2, ALB, Auto Scaling, RDS, ACM, and Route 53',
-        'Implemented multi-client account isolation with AWS Organizations for secure account creation and billing separation',
-        'Enforced IAM policies, Security Groups, and NACLs with CloudWatch for monitoring and cost optimization'
-      ],
-      keywords: 'Cloud Architecture, DevOps Transformation, CI/CD Automation, AWS Organizations, Cost Optimization, Security Policies',
-      icon: TrendingUp,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50'
-    },
-    {
-      company: 'Exlearn Technologies',
-      position: 'Cloud & DevOps Intern',
-      period: 'Oct 2024 - Dec 2024',
-      location: 'Pune, India',
-      type: 'Internship',
-      achievements: [
-        'Built Jenkins pipelines for automated deployments of containerized services on AWS EC2',
-        'Configured Prometheus and Grafana for infrastructure monitoring and alerting',
-        'Gained hands-on experience with Docker, Linux administration, and AWS core services'
-      ],
-      keywords: 'Jenkins Pipelines, Infrastructure Monitoring, Docker, Linux Administration, AWS Basics',
-      icon: Award,
-      color: 'text-green-600',
-      bgColor: 'bg-green-50'
-    }
-  ];
+  const experience = {
+    company: 'Tej IT Solutions (Tej Group)',
+    position: 'Cloud & DevOps Engineer',
+    period: 'Mar 2025 – Present',
+    location: 'Pune, India',
+    type: 'Full-time · First & Sole Cloud Engineer',
+    achievements: [
+      'Led migration of client and internal workloads from a third-party Azure hosting provider to company-managed AWS, beginning with lift-and-shift deployments and then improving architectures based on application requirements.',
+      'Established Git-based source control from scratch with GitHub and self-hosted GitLab on on-premises infrastructure; managed repositories, runners, access control, and backups.',
+      'Designed AWS deployment approaches and automated build/release workflows using Docker, Docker Compose, Jenkins, GitLab CI/CD, and GitHub Actions across HRMS, ERP, and Sales applications.',
+      'Adopted Kubernetes for container orchestration and Terraform/Ansible for repeatable infrastructure provisioning and configuration management.',
+      'Implemented Prometheus and Grafana monitoring and optimized AWS spend through right-sizing, Reserved Instances, Windows-to-Linux migration, and AWS Activate / Founders credits.',
+    ],
+    keywords: 'AWS · Cloud Migration · GitLab · CI/CD · Docker · Kubernetes · Terraform · Ansible · Prometheus · Grafana · Cost Optimization',
+  };
 
   return (
-    <section id="experience" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Professional Experience</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto"></div>
+    <section id="experience" className="bg-slate-50 py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }} className="mb-12 text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[.22em] text-blue-600">Career journey</p>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Professional Experience</h2>
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-blue-600" />
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-0.5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-orange-500 to-blue-600"></div>        
+        <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6 }} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="h-1.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400" />
+          <div className="p-6 sm:p-9">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+              <div>
+                <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{experience.type}</span>
+                <h3 className="mt-4 text-2xl font-bold text-slate-900">{experience.position}</h3>
+                <p className="mt-1 text-lg font-medium text-slate-700">{experience.company}</p>
+              </div>
+              <div className="space-y-2 text-sm text-slate-500 sm:text-right">
+                <p className="flex items-center gap-2 sm:justify-end"><Calendar className="h-4 w-4" />{experience.period}</p>
+                <p className="flex items-center gap-2 sm:justify-end"><MapPin className="h-4 w-4" />{experience.location}</p>
+              </div>
+            </div>
+            <div className="my-7 border-t border-slate-100" />
+            <ul className="space-y-4">
+              {experience.achievements.map((item, index) => (
+                <motion.li key={item} initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }} className="flex items-start gap-3 text-sm leading-7 text-slate-600 sm:text-base">
+                  <Zap className="mt-1 h-4 w-4 shrink-0 text-blue-600" />{item}
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mt-8 rounded-xl bg-slate-50 px-4 py-3 text-xs leading-6 text-slate-500">
+              <span className="font-semibold text-slate-700">Focus areas:</span> {experience.keywords}
+            </div>
+          </div>
+        </motion.article>
 
-          {experiences.map((exp, index) => {
-            const Icon = exp.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                className={`relative mb-12 ${
-                  index % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:pl-8 md:ml-auto'
-                } md:w-1/2`}
-              >
-                {/* Timeline Node */}
-                <div className={`absolute top-6 ${
-                  index % 2 === 0 ? 'md:-right-4' : 'md:-left-4'
-                } left-2 md:left-auto w-8 h-8 bg-white border-4 border-blue-600 rounded-full flex items-center justify-center z-10`}>
-                  <Icon className="w-4 h-4 text-blue-600" />
-                </div>
-
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className={`${exp.bgColor} p-8 rounded-2xl shadow-lg border border-gray-200 ml-8 md:ml-0 hover:shadow-xl transition-all duration-300`}
-                >
-                  <div className="flex flex-col md:items-start mb-4">
-                    <span className={`inline-block px-3 py-1 ${exp.color} bg-white rounded-full text-sm font-medium mb-3`}>
-                      {exp.type}
-                    </span>
-                    <h3 className="text-xl font-bold text-gray-900">{exp.position}</h3>
-                    <h4 className="text-lg font-semibold text-gray-700 mt-1">{exp.company}</h4>
-
-                    <div className="flex flex-wrap gap-4 mt-3 text-sm text-gray-600">
-                      <div className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        {exp.period}
-                      </div>
-                      <div className="flex items-center">
-                        <MapPin className="w-4 h-4 mr-1" />
-                        {exp.location}
-                      </div>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-3 mb-6">
-                    {exp.achievements.map((achievement, idx) => (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: index % 2 === 0 ? 20 : -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 * idx }}
-                        className="text-gray-700 flex items-start"
-                      >
-                        <Zap className="w-4 h-4 text-orange-500 mr-2 mt-0.5 flex-shrink-0" />
-                        {achievement}
-                      </motion.li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-4 p-4 bg-white/70 rounded-xl">
-                    <p className="text-xs text-gray-600">
-                      <strong>Keywords:</strong> {exp.keywords}
-                    </p>
-                  </div>
-                </motion.div>
-              </motion.div>
-            );
-          })}
-        </div>
+        <motion.article initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55, delay: .08 }} className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Earlier experience</p>
+              <h3 className="mt-1 text-lg font-bold text-slate-900">Software Trainee</h3>
+              <p className="text-sm font-medium text-slate-700">Edmuler Digital Solutions</p>
+            </div>
+            <div className="text-sm text-slate-500 sm:text-right">
+              <p className="flex items-center gap-2 sm:justify-end"><Calendar className="h-4 w-4" />May 2024 – Jan 2025</p>
+              <p className="mt-1 flex items-center gap-2 sm:justify-end"><MapPin className="h-4 w-4" />India</p>
+            </div>
+          </div>
+          <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+            <li>• Contributed to the Accounts module of a college ERP application.</li>
+            <li>• Worked with CI/CD automation and GitHub Actions as part of the development workflow.</li>
+          </ul>
+        </motion.article>
       </div>
     </section>
   );
