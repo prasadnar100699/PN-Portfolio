@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Cloud, GitBranch, Shield, Boxes, Database, Workflow } from 'lucide-react';
+import { ExternalLink, Github, Cloud, GitBranch, Shield, Boxes, Database, Workflow, Server } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const projects = [
