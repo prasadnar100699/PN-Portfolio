@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, TrendingUp, Zap } from 'lucide-react';
+import { Calendar, MapPin, Zap } from 'lucide-react';
 
 export function ExperienceSection() {
   const experience = {
