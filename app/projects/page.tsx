@@ -1,76 +1,90 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { Cloud, Server, Shield, Zap, GitBranch, DollarSign } from 'lucide-react';
+import { Cloud, Server, Shield, GitBranch, Database, Workflow } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Projects | Prasad Narkhede - AWS & DevOps Portfolio',
-  description: 'Showcase of real-world cloud infrastructure projects, AWS architectures, and DevOps automation solutions.',
-  keywords: 'AWS Projects, DevOps Portfolio, Cloud Infrastructure, Terraform Projects, CI/CD Pipelines',
+  title: 'Projects | Prasad Narkhede - Cloud & DevOps Engineer',
+  description: 'Professional cloud migration, AWS architecture, CI/CD, containerization, and infrastructure automation work.',
+  keywords: 'AWS Projects, DevOps Portfolio, Cloud Migration, GitLab CI/CD, Docker, Kubernetes, Terraform',
 };
 
 const projects = [
   {
-    title: 'Company-Wide DevOps Transformation',
-    description: 'Implemented GitLab CE and Mattermost EE to introduce DevOps culture, replacing manual deployments with automated CI/CD pipelines.',
-    slug: 'devops-transformation',
-    icon: GitBranch,
-  },
-  {
-    title: 'Multi-Tier AWS Infrastructure',
-    description: 'Deployed scalable and highly available architecture for client applications using EC2, RDS, ALB, ASG, and Route 53.',
-    slug: 'aws-infrastructure',
+    title: 'Pharmaceutical ERP – Burundi',
+    type: 'Professional project · Architecture & deployment',
+    description: 'Designed the cloud architecture for an ERP supporting approximately 200 users, with five Java Spring Boot backend services, three Angular frontends, one React frontend, and RabbitMQ messaging.',
+    details: 'S3/CDN frontend delivery · Docker · Kubernetes · Prometheus · Grafana',
     icon: Cloud,
   },
   {
-    title: 'Multi-Client Account Isolation',
-    description: 'Implemented AWS Organizations for isolated client accounts with security policies and separate billing.',
-    slug: 'client-isolation',
-    icon: Shield,
+    title: 'HRMS & Payroll Platform',
+    type: 'Professional project · Containerization & CI/CD',
+    description: 'Containerized a Node.js, React, and MySQL HRMS/Payroll application with multi-stage Docker builds and Docker Compose, and built a Jenkins workflow to build, package, and deploy releases.',
+    details: 'AWS deployment design · Docker Compose · Jenkins',
+    icon: Database,
   },
   {
-    title: 'Infrastructure as Code with Terraform',
-    description: 'Automated provisioning of AWS resources including VPC, EC2, RDS, and ALB using Terraform modules.',
-    slug: 'terraform-iac',
+    title: 'Enterprise ERP – Cloud Modernization',
+    type: 'Professional project · Architecture design',
+    description: 'Designed an AWS deployment approach for a Java and Angular ERP backed by MySQL, with separation between frontend delivery, application processing, and database access.',
+    details: 'AWS · Linux · Java · Angular · MySQL',
     icon: Server,
   },
   {
-    title: 'CI/CD Pipeline for Kubernetes on EKS',
-    description: 'Built CI/CD pipeline to deploy containerized microservices to Amazon EKS using GitHub Actions, Docker, and Helm.',
-    slug: 'eks-cicd',
-    icon: Zap,
+    title: 'BDM & Sales Management Platform',
+    type: 'Professional project · Infrastructure automation',
+    description: 'Applied reusable cloud deployment patterns to a Laravel, React, and MySQL platform, using Terraform to provision repeatable environments for individual clients.',
+    details: 'AWS · Terraform · Laravel · React · MySQL',
+    icon: Shield,
   },
   {
-    title: 'Cloud Cost Optimization Tool',
-    description: 'Developed Python script using Boto3 to analyze and automatically stop idle EC2 instances for cost savings.',
-    slug: 'cost-optimization',
-    icon: DollarSign,
+    title: 'PHP Web Application – LEMP Deployment',
+    type: 'Professional project · Production deployment',
+    description: 'Deployed a small PHP application on AWS EC2 using a Linux, Nginx, PHP, and MySQL stack, with Nginx path-based routing and a deliberately lightweight single-tier design.',
+    details: 'AWS EC2 · Linux · Nginx · PHP · MySQL',
+    icon: Server,
+  },
+  {
+    title: 'Self-Hosted DevOps Platform',
+    type: 'Professional initiative · Internal engineering foundation',
+    description: 'Established source-control and delivery foundations with GitHub and on-premises self-hosted GitLab, including repositories, runners, permissions, access controls, backups, and CI/CD workflows.',
+    details: 'Git · GitHub · GitLab CE · GitLab Runners · Jenkins',
+    icon: Workflow,
+  },
+  {
+    title: 'Enterprise Cloud-Native Microservices & GitOps Platform',
+    type: 'Personal project',
+    description: 'An independent engineering project exploring cloud-native microservices, Kubernetes deployment patterns, Infrastructure as Code, and GitOps workflows.',
+    details: 'Kubernetes · Terraform · GitOps · Microservices',
+    icon: GitBranch,
   },
 ];
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-white pt-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Projects</h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Real-world cloud infrastructure and DevOps automation projects with detailed case studies.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => {
+    <div className="min-h-screen bg-[#fffdf7] pt-24">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-3xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[.22em] text-[#0f766e]">Selected work</p>
+          <h1 className="text-4xl font-bold tracking-tight text-[#142629]">Projects & Engineering Work</h1>
+          <p className="mt-4 text-base leading-7 text-[#61736f]">
+            A concise overview of professional application deployments, cloud architecture work, internal engineering initiatives, and an independent personal project. Architecture design and hands-on implementation are labelled separately.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((project) => {
             const Icon = project.icon;
             return (
-              <Link
-                key={index}
-                href={`/projects/${project.slug}/`}
-                className="p-6 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <div className="flex items-center mb-4">
-                  <Icon className="w-6 h-6 text-blue-600 mr-3" />
-                  <h2 className="text-xl font-bold text-gray-900">{project.title}</h2>
+              <article key={project.title} className="rounded-2xl border border-[#e6e0d3] bg-[#fffef9] p-6 shadow-sm">
+                <div className="mb-4 flex items-start gap-3">
+                  <span className="rounded-xl bg-[#e2f2ed] p-3 text-[#0f766e]"><Icon className="h-5 w-5" /></span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#0f766e]">{project.type}</p>
+                    <h2 className="mt-1 text-xl font-bold text-[#142629]">{project.title}</h2>
+                  </div>
                 </div>
-                <p className="text-gray-600">{project.description}</p>
-              </Link>
+                <p className="text-sm leading-7 text-[#61736f]">{project.description}</p>
+                <p className="mt-4 border-t border-[#ece7dc] pt-4 text-xs font-medium leading-6 text-[#71817d]">{project.details}</p>
+              </article>
             );
           })}
         </div>
