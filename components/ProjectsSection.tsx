@@ -14,7 +14,7 @@ const projects = [
     icon: Cloud,
     gradient: 'from-[#0f766e] to-[#8de5d7]',
     features: ['Separated static frontend delivery from backend compute', 'Containerized backend services for independent deployment', 'Prometheus and Grafana for service and infrastructure visibility'],
-    href: '/projects/aws-infrastructure',
+    href: '',
     github: '',
   },
   {
@@ -25,7 +25,7 @@ const projects = [
     icon: Database,
     gradient: 'from-[#536b75] to-[#91a6a0]',
     features: ['Multi-stage Docker builds with separate build and runtime stages', 'Docker Compose to coordinate application services', 'Jenkins pipeline to build, package, and deploy releases'],
-    href: '/projects/devops-transformation',
+    href: '',
     github: '',
   },
   {
@@ -36,7 +36,7 @@ const projects = [
     icon: Boxes,
     gradient: 'from-[#26766a] to-[#f4a261]',
     features: ['Workload-specific AWS architecture', 'Clear separation between application and data tiers', 'Deployment and operational requirements documented'],
-    href: '/projects/aws-infrastructure',
+    href: '',
     github: '',
   },
   {
@@ -47,7 +47,7 @@ const projects = [
     icon: Shield,
     gradient: 'from-[#c16c3d] to-[#f4a261]',
     features: ['Reusable infrastructure patterns', 'Terraform-based environment provisioning', 'Per-client environment separation'],
-    href: '/projects/client-isolation',
+    href: '',
     github: '',
   },
   {
@@ -58,7 +58,7 @@ const projects = [
     icon: Server,
     gradient: 'from-[#315b62] to-[#0f766e]',
     features: ['Single-tier deployment matched to a small workload', 'Nginx path-based routing', 'Linux-based application hosting'],
-    href: '/projects/devops-transformation',
+    href: '',
     github: '',
   },
   {
@@ -69,7 +69,7 @@ const projects = [
     icon: Workflow,
     gradient: 'from-[#315b62] to-[#0f766e]',
     features: ['Centralized repository and permission management', 'Self-hosted runners and CI/CD workflows', 'Backup and access administration'],
-    href: '/projects/devops-transformation',
+    href: '',
     github: '',
   },
   {
@@ -81,7 +81,7 @@ const projects = [
     gradient: 'from-[#6e617d] to-[#b18b79]',
     features: ['Cloud-native architecture exploration', 'Infrastructure as Code', 'GitOps-oriented delivery concepts'],
     href: '',
-    github: 'https://github.com/prasadnar100699',
+    github: 'https://github.com/prasadnar100699/cloud-native-microservices-platform',
   },
 ];
 
